@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Minik Saye</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              primary: '#8FA8BF', // Dusty Blue
+              secondary: '#A8BFA3', // Muted Sage
+              accent: '#C7A65A', // Mat Antique Gold
+              clay: '#E6D4C3', // Soft Clay
+              sand: '#F4EFE6', // Warm Sand
+              terracotta: '#C98C5B',
+              olive: '#5C6A5C',
+              background: '#FBF8F2', // Cream White
+              surface: '#FFFFFF',
+              text: '#2E2A26',
+              muted: '#6E675F',
+              border: '#E6DFD6',
+            },
+            borderRadius: {
+              'xl': '16px',
+              '2xl': '24px',
+              '3xl': '32px',
+            },
+            boxShadow: {
+              'montessori': '0 4px 20px rgba(110, 103, 95, 0.08)',
+              'arch': '0 -4px 15px rgba(199, 166, 90, 0.05)',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+      body {
+        font-family: 'Outfit', sans-serif;
+        background-color: #FBF8F2;
+        color: #2E2A26;
+        -webkit-tap-highlight-color: transparent;
+        overflow: hidden;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .safe-area-bottom {
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      .safe-area-top {
+        padding-top: env(safe-area-inset-top);
+      }
+      .islamic-pattern {
+        background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l5.36 18.64L54 24l-18.64 5.36L30 48l-5.36-18.64L6 24l18.64-5.36L30 0z' fill='%23C7A65A' fill-opacity='0.04' fill-rule='evenodd'/%3E%3C/svg%3E");
+      }
+    </style>
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.0.0",
+    "react-dom": "https://esm.sh/react-dom@19.0.0",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+    "lucide-react": "https://esm.sh/lucide-react@0.474.0?external=react",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/"
+  }
+}
+</script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body class="islamic-pattern">
+    <div id="root"></div>
+    <script type="module" src="./index.tsx"></script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
