@@ -133,7 +133,20 @@ TextTheme _ubuntuTextTheme() {
 
 enum AppMode { entry, onboarding, child, hafiz, parent }
 
-enum ChildScreen { home, letters, virtues, duas, badges }
+enum ChildScreen {
+  home,
+  quranGarden,
+  letters,
+  quranSounds,
+  quranLetterForms,
+  quranJoining,
+  quranWords,
+  quranReading,
+  quranSurahs,
+  virtues,
+  duas,
+  badges,
+}
 
 enum ParentScreen {
   dashboard,
@@ -275,6 +288,228 @@ class LetterItem {
   final String pronunciationNote;
   final String? exampleImageAsset;
 }
+
+enum QuranGardenModuleStatus { active, comingSoon }
+
+class QuranGardenModuleConfig {
+  const QuranGardenModuleConfig({
+    required this.screen,
+    required this.title,
+    required this.description,
+    required this.icon,
+    required this.color,
+    required this.status,
+    this.hint,
+  });
+
+  final ChildScreen screen;
+  final String title;
+  final String description;
+  final IconData icon;
+  final Color color;
+  final QuranGardenModuleStatus status;
+  final String? hint;
+}
+
+enum SoundMarkType { ustun, esre, otre }
+
+class SoundLessonSoundItem {
+  const SoundLessonSoundItem({
+    required this.id,
+    required this.type,
+    required this.form,
+    required this.label,
+    required this.listenTitle,
+    required this.listenDescription,
+    required this.exampleBody,
+    required this.reminderWord,
+    required this.correctFeedback,
+    required this.retryFeedback,
+    this.audioAsset,
+  });
+
+  final String id;
+  final SoundMarkType type;
+  final String form;
+  final String label;
+  final String listenTitle;
+  final String listenDescription;
+  final String exampleBody;
+  final String reminderWord;
+  final String correctFeedback;
+  final String retryFeedback;
+  final String? audioAsset;
+}
+
+class SoundLessonItem {
+  const SoundLessonItem({
+    required this.id,
+    required this.letterIndex,
+    required this.letterName,
+    required this.arabicGlyphBase,
+    required this.title,
+    required this.listSubtitle,
+    required this.introText,
+    required this.introNote,
+    required this.completionText,
+    required this.soundItems,
+  });
+
+  final String id;
+  final int letterIndex;
+  final String letterName;
+  final String arabicGlyphBase;
+  final String title;
+  final String listSubtitle;
+  final String introText;
+  final String introNote;
+  final String completionText;
+  final List<SoundLessonSoundItem> soundItems;
+}
+
+class JoiningLessonUnit {
+  const JoiningLessonUnit({required this.letterName, required this.markType});
+
+  final String letterName;
+  final SoundMarkType markType;
+}
+
+class JoiningLessonItem {
+  const JoiningLessonItem({
+    required this.id,
+    required this.title,
+    required this.description,
+    required this.previewUnits,
+    required this.units,
+    required this.matchPool,
+    required this.quizOptions,
+    required this.correctOptionIndex,
+    required this.introText,
+    required this.firstStepText,
+    required this.secondStepText,
+    required this.listenPrompt,
+    required this.matchPrompt,
+    required this.quizPrompt,
+    required this.completionText,
+  });
+
+  final String id;
+  final String title;
+  final String description;
+  final List<JoiningLessonUnit> previewUnits;
+  final List<JoiningLessonUnit> units;
+  final List<JoiningLessonUnit> matchPool;
+  final List<List<JoiningLessonUnit>> quizOptions;
+  final int correctOptionIndex;
+  final String introText;
+  final String firstStepText;
+  final String secondStepText;
+  final String listenPrompt;
+  final String matchPrompt;
+  final String quizPrompt;
+  final String completionText;
+}
+
+enum JoiningLessonCardState { completed, inProgress, next, open, locked }
+
+class WordLessonItem {
+  const WordLessonItem({
+    required this.id,
+    required this.title,
+    required this.description,
+    required this.arabicWord,
+    required this.meaningLabelTr,
+    required this.icon,
+    required this.audioUnits,
+    required this.quizOptions,
+    required this.correctOptionIndex,
+    required this.orderParts,
+    required this.shuffledOrderParts,
+    required this.introText,
+    required this.imagePrompt,
+    required this.quizPrompt,
+    required this.orderPrompt,
+    required this.repeatPrompt,
+    required this.completionText,
+  });
+
+  final String id;
+  final String title;
+  final String description;
+  final String arabicWord;
+  final String meaningLabelTr;
+  final IconData icon;
+  final List<JoiningLessonUnit> audioUnits;
+  final List<String> quizOptions;
+  final int correctOptionIndex;
+  final List<String> orderParts;
+  final List<String> shuffledOrderParts;
+  final String introText;
+  final String imagePrompt;
+  final String quizPrompt;
+  final String orderPrompt;
+  final String repeatPrompt;
+  final String completionText;
+}
+
+enum WordLessonCardState { completed, inProgress, next, open, locked }
+
+class LetterFormItem {
+  const LetterFormItem({
+    required this.name,
+    required this.baseGlyph,
+    required this.isolatedForm,
+    required this.initialForm,
+    required this.medialForm,
+    required this.finalForm,
+    required this.joinsToNext,
+    required this.note,
+  });
+
+  final String name;
+  final String baseGlyph;
+  final String isolatedForm;
+  final String? initialForm;
+  final String? medialForm;
+  final String finalForm;
+  final bool joinsToNext;
+  final String note;
+}
+
+class LetterFormQuizOption {
+  const LetterFormQuizOption({required this.display, this.caption});
+
+  final String display;
+  final String? caption;
+}
+
+class LetterFormLessonItem {
+  const LetterFormLessonItem({
+    required this.id,
+    required this.title,
+    required this.description,
+    required this.focusLetterName,
+    required this.relatedLetterNames,
+    required this.introText,
+    required this.quizPrompt,
+    required this.quizOptions,
+    required this.correctOptionIndex,
+    required this.completionText,
+  });
+
+  final String id;
+  final String title;
+  final String description;
+  final String focusLetterName;
+  final List<String> relatedLetterNames;
+  final String introText;
+  final String quizPrompt;
+  final List<LetterFormQuizOption> quizOptions;
+  final int correctOptionIndex;
+  final String completionText;
+}
+
+enum LetterFormLessonCardState { completed, inProgress, next, open, locked }
 
 LetterItem _quranLetter(
   String char,
@@ -673,6 +908,1230 @@ final letters = <LetterItem>[
     motor: 'Alt Nokta',
   ),
 ];
+
+const quranGardenModules = <QuranGardenModuleConfig>[
+  QuranGardenModuleConfig(
+    screen: ChildScreen.letters,
+    title: 'Harf Bahçesi',
+    description: 'Harfleri tanı, dinle, tekrar et ve çiz.',
+    icon: Icons.menu_book_rounded,
+    color: SayeColors.primary,
+    status: QuranGardenModuleStatus.active,
+    hint: 'İlk adım burada başlıyor.',
+  ),
+  QuranGardenModuleConfig(
+    screen: ChildScreen.quranSounds,
+    title: 'Ses Bahçesi',
+    description: 'Üstün, esre ve ötre ile harflerin sesini keşfet.',
+    icon: Icons.graphic_eq_rounded,
+    color: SayeColors.secondary,
+    status: QuranGardenModuleStatus.active,
+    hint: 'Harflerden sonra sesleri sakin sakin keşfedelim.',
+  ),
+  QuranGardenModuleConfig(
+    screen: ChildScreen.quranLetterForms,
+    title: 'Harf Halleri Bahçesi',
+    description: 'Harflerin başta, ortada ve sonda nasıl göründüğünü keşfet.',
+    icon: Icons.format_shapes_rounded,
+    color: SayeColors.accent,
+    status: QuranGardenModuleStatus.active,
+    hint: 'Harflerin farklı görünümlerini birlikte fark edeceğiz.',
+  ),
+  QuranGardenModuleConfig(
+    screen: ChildScreen.quranJoining,
+    title: 'Birleştirme Bahçesi',
+    description: 'Öğrendiğin harfleri yan yana getir ve okumaya hazırlan.',
+    icon: Icons.hub_rounded,
+    color: SayeColors.terracotta,
+    status: QuranGardenModuleStatus.active,
+    hint: 'İki harfi bir araya getirip okumaya hazırlanacağız.',
+  ),
+  QuranGardenModuleConfig(
+    screen: ChildScreen.quranWords,
+    title: 'Kelime Bahçesi',
+    description: 'Kısa ve kolay kelimelerle ilk adımı at.',
+    icon: Icons.short_text_rounded,
+    color: SayeColors.accent,
+    status: QuranGardenModuleStatus.comingSoon,
+    hint: 'İlk kelimeler için yumuşak bir alan hazırlanıyor.',
+  ),
+  QuranGardenModuleConfig(
+    screen: ChildScreen.quranReading,
+    title: 'Okuma Bahçesi',
+    description: 'Kısa okuma alıştırmalarıyla ilerle.',
+    icon: Icons.chrome_reader_mode_rounded,
+    color: SayeColors.primary,
+    status: QuranGardenModuleStatus.comingSoon,
+    hint: 'Adım adım okumaya hazırlanıyoruz.',
+  ),
+  QuranGardenModuleConfig(
+    screen: ChildScreen.quranSurahs,
+    title: 'Sure Bahçesi',
+    description: 'Kısa sureleri dinle, tekrar et ve öğren.',
+    icon: Icons.auto_stories_rounded,
+    color: SayeColors.terracotta,
+    status: QuranGardenModuleStatus.comingSoon,
+    hint: 'Yakında kısa sure kartları burada olacak.',
+  ),
+];
+
+const soundGardenUnlockThreshold = 2;
+const soundGardenAlwaysOpenCount = 3;
+const joiningGardenLetterThreshold = 5;
+const joiningGardenSoundThreshold = 3;
+const wordGardenLetterThreshold = 8;
+const wordGardenSoundThreshold = 5;
+const wordGardenLetterFormsThreshold = 5;
+const wordGardenJoiningThreshold = 4;
+const joiningGardenAlwaysOpenCount = 3;
+const wordGardenAlwaysOpenCount = 3;
+const bypassLearningLocks = true;
+
+const soundLessonStepCount = 9;
+const joiningLessonStepCount = 7;
+const wordLessonStepCount = 7;
+
+final soundLessons = <SoundLessonItem>[
+  for (final letterIndex in soundLessonLetterIndices)
+    _buildSoundLesson(letterIndex, letters[letterIndex]),
+];
+
+const soundLessonLetterIndices = <int>[
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  26,
+  25,
+  27,
+];
+
+LetterItem soundLessonLetter(String letterName) {
+  return letters.firstWhere((item) => item.name == letterName);
+}
+
+SoundLessonItem soundLessonById(String id) {
+  return soundLessons.firstWhere((item) => item.id == id);
+}
+
+SoundLessonItem? nextSoundLessonAfter(String id) {
+  final index = soundLessons.indexWhere((item) => item.id == id);
+  if (index == -1 || index >= soundLessons.length - 1) return null;
+  return soundLessons[index + 1];
+}
+
+String soundMarkGlyph(String char, SoundMarkType type) {
+  return switch (type) {
+    SoundMarkType.ustun => '$char\u064E',
+    SoundMarkType.esre => '$char\u0650',
+    SoundMarkType.otre => '$char\u064F',
+  };
+}
+
+String soundMarkLabel(SoundMarkType type) {
+  return switch (type) {
+    SoundMarkType.ustun => 'Üstün',
+    SoundMarkType.esre => 'Esre',
+    SoundMarkType.otre => 'Ötre',
+  };
+}
+
+String soundMarkAdjective(SoundMarkType type) {
+  return switch (type) {
+    SoundMarkType.ustun => 'Üstünlü',
+    SoundMarkType.esre => 'Esreli',
+    SoundMarkType.otre => 'Ötreli',
+  };
+}
+
+String soundListenDescription(SoundMarkType type) {
+  return switch (type) {
+    SoundMarkType.ustun => 'Bu ses daha çok e / a gibi açık duyulur.',
+    SoundMarkType.esre => 'Bu ses daha çok i gibi ince duyulur.',
+    SoundMarkType.otre => 'Bu ses daha çok u / ü gibi yuvarlak duyulur.',
+  };
+}
+
+String soundReminderText(LetterItem letter, SoundMarkType type) {
+  return switch (type) {
+    SoundMarkType.ustun =>
+      '${letter.name} harfinin üstünlü sesi daha çok e / a gibi açık duyulur. Bu sadece bir hatırlatma ipucudur; asıl hedef harfin sesini doğru duymaktır.',
+    SoundMarkType.esre =>
+      '${letter.name} harfinin esreli sesi daha çok i gibi ince duyulur. Şimdi sesi dinleyip bunu aklımızda tutalım.',
+    SoundMarkType.otre =>
+      '${letter.name} harfinin ötreli sesi daha çok u / ü gibi yuvarlak duyulur. Bir kez daha dinleyip birlikte tekrar edelim.',
+  };
+}
+
+String soundReminderWord(LetterItem letter, SoundMarkType type) {
+  return switch (type) {
+    SoundMarkType.ustun => 'e / a ipucu',
+    SoundMarkType.esre => 'i ipucu',
+    SoundMarkType.otre => 'u / ü ipucu',
+  };
+}
+
+String soundReminderPhonetic(SoundMarkType type) {
+  return switch (type) {
+    SoundMarkType.ustun => 'e / a',
+    SoundMarkType.esre => 'i',
+    SoundMarkType.otre => 'u / ü',
+  };
+}
+
+String soundReminderCaption(SoundMarkType type) {
+  return switch (type) {
+    SoundMarkType.ustun => 'Açık ses örneği',
+    SoundMarkType.esre => 'İnce ses örneği',
+    SoundMarkType.otre => 'Yuvarlak ses örneği',
+  };
+}
+
+IconData soundReminderIcon(SoundMarkType type) {
+  return switch (type) {
+    SoundMarkType.ustun => Icons.wb_sunny_outlined,
+    SoundMarkType.esre => Icons.music_note_rounded,
+    SoundMarkType.otre => Icons.air_rounded,
+  };
+}
+
+String soundFeedbackCorrect(SoundMarkType type) {
+  return 'Harika, ${soundMarkAdjective(type).toLowerCase()} sesi buldun.';
+}
+
+String soundFeedbackRetry() => 'Bir daha dinleyelim.';
+
+SoundLessonItem _buildSoundLesson(int index, LetterItem letter) {
+  return SoundLessonItem(
+    id: 'sound-${letter.name.toLowerCase()}',
+    letterIndex: index,
+    letterName: letter.name,
+    arabicGlyphBase: letter.char,
+    title: '${letter.name} sesi',
+    listSubtitle: 'Üstün, esre ve ötreyi adım adım keşfet.',
+    introText: 'Şimdi ${letter.name} harfinin farklı seslerini keşfedeceğiz.',
+    introNote:
+        'Önce bir sesi dinleyeceğiz, sonra örneğini göreceğiz ve küçük bir oyunla pekiştireceğiz.',
+    completionText: '${letter.name} harfinin seslerini tamamladın.',
+    soundItems: [
+      for (final type in SoundMarkType.values)
+        SoundLessonSoundItem(
+          id: '${letter.name.toLowerCase()}-${type.name}',
+          type: type,
+          form: soundMarkGlyph(letter.char, type),
+          label: soundMarkLabel(type),
+          listenTitle: '${soundMarkAdjective(type)} sesi dinle',
+          listenDescription: soundListenDescription(type),
+          exampleBody: soundReminderText(letter, type),
+          reminderWord: soundReminderWord(letter, type),
+          correctFeedback: soundFeedbackCorrect(type),
+          retryFeedback: soundFeedbackRetry(),
+          audioAsset: soundAudioAsset(letter.name, type),
+        ),
+    ],
+  );
+}
+
+String soundAudioAsset(String letterName, SoundMarkType type) {
+  final number = soundAudioNumber(letterName);
+  final prefix = switch (type) {
+    SoundMarkType.ustun => 'ustun',
+    SoundMarkType.esre => 'esre',
+    SoundMarkType.otre => 'otre',
+  };
+  return 'audio/sounds/${prefix}_$number.mp3';
+}
+
+int soundAudioNumber(String letterName) {
+  return switch (letterName) {
+    'Elif' => 1,
+    'Be' => 2,
+    'Te' => 3,
+    'Se' => 4,
+    'Cim' => 5,
+    'Ha' => 6,
+    'Hı' => 7,
+    'Dal' => 8,
+    'Zel' => 9,
+    'Ra' => 10,
+    'Ze' => 11,
+    'Sin' => 12,
+    'Şın' => 13,
+    'Sad' => 14,
+    'Dad' => 15,
+    'Tı' => 16,
+    'Zı' => 17,
+    'Ayn' => 18,
+    'Gayn' => 19,
+    'Fe' => 20,
+    'Kaf' => 21,
+    'Kef' => 22,
+    'Lam' => 23,
+    'Mim' => 24,
+    'Nun' => 25,
+    'Vav' => 26,
+    'He' => 27,
+    'Ye' => 28,
+    _ => 1,
+  };
+}
+
+JoiningLessonUnit _joinUnit(String letterName, SoundMarkType markType) {
+  return JoiningLessonUnit(letterName: letterName, markType: markType);
+}
+
+String joiningUnitForm(JoiningLessonUnit unit) {
+  return soundMarkGlyph(soundLessonLetter(unit.letterName).char, unit.markType);
+}
+
+String joiningCombinedForm(List<JoiningLessonUnit> units) {
+  return units.map(joiningUnitForm).join();
+}
+
+String joiningPreviewLabel(List<JoiningLessonUnit> units) {
+  return units.map((unit) => joiningUnitForm(unit)).join('  +  ');
+}
+
+String joiningAudioAsset(JoiningLessonUnit unit) {
+  return soundAudioAsset(unit.letterName, unit.markType);
+}
+
+JoiningLessonItem joiningLessonById(String id) {
+  return joiningLessons.firstWhere((lesson) => lesson.id == id);
+}
+
+JoiningLessonItem? nextJoiningLessonAfter(String id) {
+  final index = joiningLessons.indexWhere((lesson) => lesson.id == id);
+  if (index == -1 || index >= joiningLessons.length - 1) return null;
+  return joiningLessons[index + 1];
+}
+
+WordLessonItem _wordLesson({
+  required String id,
+  required String title,
+  required String description,
+  required String arabicWord,
+  required String meaningLabelTr,
+  required IconData icon,
+  required List<JoiningLessonUnit> audioUnits,
+  required List<String> quizOptions,
+  required int correctOptionIndex,
+  required List<String> orderParts,
+  required List<String> shuffledOrderParts,
+}) {
+  return WordLessonItem(
+    id: id,
+    title: title,
+    description: description,
+    arabicWord: arabicWord,
+    meaningLabelTr: meaningLabelTr,
+    icon: icon,
+    audioUnits: audioUnits,
+    quizOptions: quizOptions,
+    correctOptionIndex: correctOptionIndex,
+    orderParts: orderParts,
+    shuffledOrderParts: shuffledOrderParts,
+    introText: 'Bugün küçük ve kolay bir kelimeyi birlikte keşfedeceğiz.',
+    imagePrompt: 'Şimdi görseli görelim ve kelimeyi aklımızda tutalım.',
+    quizPrompt: 'Doğru kelime hangisi?',
+    orderPrompt: 'Harfleri doğru sıraya yerleştirelim.',
+    repeatPrompt: 'Bir kez daha birlikte bakalım.',
+    completionText: 'Bu kelimeyi tamamladın.',
+  );
+}
+
+WordLessonItem wordLessonById(String id) {
+  return wordLessons.firstWhere((lesson) => lesson.id == id);
+}
+
+WordLessonItem? nextWordLessonAfter(String id) {
+  final index = wordLessons.indexWhere((lesson) => lesson.id == id);
+  if (index == -1 || index >= wordLessons.length - 1) return null;
+  return wordLessons[index + 1];
+}
+
+final joiningLessons = <JoiningLessonItem>[
+  JoiningLessonItem(
+    id: 'joining-1',
+    title: 'İlk İkili Sesler',
+    description: 'İki harfi bir araya getirip sesi birlikte duyalım.',
+    previewUnits: [
+      _joinUnit('Be', SoundMarkType.ustun),
+      _joinUnit('Be', SoundMarkType.ustun),
+    ],
+    units: [
+      _joinUnit('Be', SoundMarkType.ustun),
+      _joinUnit('Be', SoundMarkType.ustun),
+    ],
+    matchPool: [
+      _joinUnit('Be', SoundMarkType.ustun),
+      _joinUnit('Be', SoundMarkType.ustun),
+    ],
+    quizOptions: [
+      [
+        _joinUnit('Be', SoundMarkType.ustun),
+        _joinUnit('Be', SoundMarkType.ustun),
+      ],
+      [
+        _joinUnit('Be', SoundMarkType.ustun),
+        _joinUnit('Te', SoundMarkType.ustun),
+      ],
+      [
+        _joinUnit('Te', SoundMarkType.ustun),
+        _joinUnit('Be', SoundMarkType.ustun),
+      ],
+    ],
+    correctOptionIndex: 0,
+    introText:
+        'Bugün iki sesi yan yana getirip ilk birleştirme adımını keşfedeceğiz.',
+    firstStepText: 'Bu ilk harfimiz. Şimdi onun sesini hatırlayalım.',
+    secondStepText: 'Yanına aynı sesten bir harf daha gelecek.',
+    listenPrompt:
+        'Şimdi iki sesi arka arkaya dinleyelim ve sonra birleşmiş haline bakalım.',
+    matchPrompt: 'Kutuları doğru sırayla seçip iki sesi bir araya getirelim.',
+    quizPrompt: 'Doğru birleşim hangisi?',
+    completionText: 'İlk ikili sesi bir araya getirdin.',
+  ),
+  JoiningLessonItem(
+    id: 'joining-2',
+    title: 'Aynı Harfleri Yan Yana Getir',
+    description: 'Aynı harfi tekrar ederek ses akışını hisset.',
+    previewUnits: [
+      _joinUnit('Te', SoundMarkType.ustun),
+      _joinUnit('Te', SoundMarkType.ustun),
+    ],
+    units: [
+      _joinUnit('Te', SoundMarkType.ustun),
+      _joinUnit('Te', SoundMarkType.ustun),
+    ],
+    matchPool: [
+      _joinUnit('Te', SoundMarkType.ustun),
+      _joinUnit('Te', SoundMarkType.ustun),
+    ],
+    quizOptions: [
+      [
+        _joinUnit('Te', SoundMarkType.ustun),
+        _joinUnit('Te', SoundMarkType.ustun),
+      ],
+      [
+        _joinUnit('Te', SoundMarkType.ustun),
+        _joinUnit('Be', SoundMarkType.ustun),
+      ],
+      [
+        _joinUnit('Be', SoundMarkType.ustun),
+        _joinUnit('Te', SoundMarkType.ustun),
+      ],
+    ],
+    correctOptionIndex: 0,
+    introText: 'Şimdi aynı harfi yan yana getirip ritmi birlikte hissedeceğiz.',
+    firstStepText: 'Bu ilk Te sesi.',
+    secondStepText: 'Şimdi yanına bir Te daha gelecek.',
+    listenPrompt: 'Önce ayıralım, sonra birleşmiş halini dinleyelim.',
+    matchPrompt: 'İki Te sesini doğru sırayla seçelim.',
+    quizPrompt: 'Te sesiyle kurulan doğru birleşim hangisi?',
+    completionText: 'Aynı harfleri çok güzel yan yana getirdin.',
+  ),
+  JoiningLessonItem(
+    id: 'joining-3',
+    title: 'Farklı Harflerle Başla',
+    description: 'İki farklı harfi yan yana getirip akışı duyalım.',
+    previewUnits: [
+      _joinUnit('Be', SoundMarkType.ustun),
+      _joinUnit('Te', SoundMarkType.ustun),
+    ],
+    units: [
+      _joinUnit('Be', SoundMarkType.ustun),
+      _joinUnit('Te', SoundMarkType.ustun),
+    ],
+    matchPool: [
+      _joinUnit('Te', SoundMarkType.ustun),
+      _joinUnit('Be', SoundMarkType.ustun),
+    ],
+    quizOptions: [
+      [
+        _joinUnit('Be', SoundMarkType.ustun),
+        _joinUnit('Te', SoundMarkType.ustun),
+      ],
+      [
+        _joinUnit('Te', SoundMarkType.ustun),
+        _joinUnit('Be', SoundMarkType.ustun),
+      ],
+      [
+        _joinUnit('Be', SoundMarkType.ustun),
+        _joinUnit('Be', SoundMarkType.ustun),
+      ],
+    ],
+    correctOptionIndex: 0,
+    introText:
+        'Bugün iki farklı harfi yan yana getirip ilk küçük akışı kuracağız.',
+    firstStepText: 'İlk harfimiz Be.',
+    secondStepText: 'Şimdi yanına Te gelecek.',
+    listenPrompt:
+        'Be ve Te yan yana gelince nasıl duyuluyor, birlikte dinleyelim.',
+    matchPrompt: 'Doğru sırayı bulup iki harfi birleştirelim.',
+    quizPrompt: 'Doğru birleşim hangisi?',
+    completionText: 'Farklı iki harfi güzelce birleştirdin.',
+  ),
+  JoiningLessonItem(
+    id: 'joining-4',
+    title: 'Ters Sırayı Keşfet',
+    description: 'Sıra değişince ses akışının nasıl değiştiğini fark et.',
+    previewUnits: [
+      _joinUnit('Te', SoundMarkType.ustun),
+      _joinUnit('Be', SoundMarkType.ustun),
+    ],
+    units: [
+      _joinUnit('Te', SoundMarkType.ustun),
+      _joinUnit('Be', SoundMarkType.ustun),
+    ],
+    matchPool: [
+      _joinUnit('Be', SoundMarkType.ustun),
+      _joinUnit('Te', SoundMarkType.ustun),
+    ],
+    quizOptions: [
+      [
+        _joinUnit('Be', SoundMarkType.ustun),
+        _joinUnit('Te', SoundMarkType.ustun),
+      ],
+      [
+        _joinUnit('Te', SoundMarkType.ustun),
+        _joinUnit('Be', SoundMarkType.ustun),
+      ],
+      [
+        _joinUnit('Te', SoundMarkType.ustun),
+        _joinUnit('Te', SoundMarkType.ustun),
+      ],
+    ],
+    correctOptionIndex: 1,
+    introText:
+        'Aynı harfler, farklı sıra. Şimdi akışın nasıl değiştiğini fark edeceğiz.',
+    firstStepText: 'İlk harfimiz bu kez Te.',
+    secondStepText: 'Yanına Be gelecek ve sıra değişecek.',
+    listenPrompt: 'Sıra değişince ses de farklı duyulur. Gel birlikte bakalım.',
+    matchPrompt: 'Harfleri doğru sıraya koyalım.',
+    quizPrompt: 'Dinlediğin birleşim hangisi?',
+    completionText: 'Sıranın sesi nasıl değiştirdiğini fark ettin.',
+  ),
+  JoiningLessonItem(
+    id: 'joining-5',
+    title: 'Farklı Harekeyle Başla',
+    description: 'İnce ve yuvarlak sesleri yan yana keşfet.',
+    previewUnits: [
+      _joinUnit('Be', SoundMarkType.esre),
+      _joinUnit('Te', SoundMarkType.otre),
+    ],
+    units: [
+      _joinUnit('Be', SoundMarkType.esre),
+      _joinUnit('Te', SoundMarkType.otre),
+    ],
+    matchPool: [
+      _joinUnit('Te', SoundMarkType.otre),
+      _joinUnit('Be', SoundMarkType.esre),
+    ],
+    quizOptions: [
+      [
+        _joinUnit('Be', SoundMarkType.esre),
+        _joinUnit('Te', SoundMarkType.otre),
+      ],
+      [
+        _joinUnit('Be', SoundMarkType.otre),
+        _joinUnit('Te', SoundMarkType.esre),
+      ],
+      [
+        _joinUnit('Te', SoundMarkType.esre),
+        _joinUnit('Be', SoundMarkType.otre),
+      ],
+    ],
+    correctOptionIndex: 0,
+    introText:
+        'Bu derste farklı harekeler bir araya gelince sesin nasıl değiştiğini keşfedeceğiz.',
+    firstStepText: 'İlk harfimiz ince bir sesle geliyor.',
+    secondStepText: 'Yanına daha yuvarlak bir ses gelecek.',
+    listenPrompt: 'Önce iki sesi ayrı ayrı, sonra yan yana dinleyelim.',
+    matchPrompt: 'Kutuları doğru sıraya dizelim.',
+    quizPrompt: 'Doğru birleşim hangisi?',
+    completionText: 'Farklı harekeleri yan yana çok güzel getirdin.',
+  ),
+  JoiningLessonItem(
+    id: 'joining-6',
+    title: 'Üç Harfi Yan Yana Getirelim',
+    description: 'Üç küçük sesi sakince arka arkaya yerleştirelim.',
+    previewUnits: [
+      _joinUnit('Be', SoundMarkType.ustun),
+      _joinUnit('Te', SoundMarkType.ustun),
+      _joinUnit('Be', SoundMarkType.ustun),
+    ],
+    units: [
+      _joinUnit('Be', SoundMarkType.ustun),
+      _joinUnit('Te', SoundMarkType.ustun),
+      _joinUnit('Be', SoundMarkType.ustun),
+    ],
+    matchPool: [
+      _joinUnit('Te', SoundMarkType.ustun),
+      _joinUnit('Be', SoundMarkType.ustun),
+      _joinUnit('Be', SoundMarkType.ustun),
+    ],
+    quizOptions: [
+      [
+        _joinUnit('Be', SoundMarkType.ustun),
+        _joinUnit('Te', SoundMarkType.ustun),
+        _joinUnit('Be', SoundMarkType.ustun),
+      ],
+      [
+        _joinUnit('Te', SoundMarkType.ustun),
+        _joinUnit('Be', SoundMarkType.ustun),
+        _joinUnit('Te', SoundMarkType.ustun),
+      ],
+      [
+        _joinUnit('Be', SoundMarkType.ustun),
+        _joinUnit('Be', SoundMarkType.ustun),
+        _joinUnit('Te', SoundMarkType.ustun),
+      ],
+    ],
+    correctOptionIndex: 0,
+    introText: 'Hazırsak şimdi üç küçük sesi yan yana yerleştireceğiz.',
+    firstStepText: 'İlk harfimiz Be ile başlıyor.',
+    secondStepText: 'Yanına iki küçük ses daha gelecek.',
+    listenPrompt: 'Üç sesi sakin sakin arka arkaya dinleyelim.',
+    matchPrompt: 'Doğru sırayı tamamlayalım.',
+    quizPrompt: 'Üçlü doğru birleşim hangisi?',
+    completionText: 'Üç harfi bir araya getirdin.',
+  ),
+  JoiningLessonItem(
+    id: 'joining-7',
+    title: 'Dinle ve Doğru Birleştir',
+    description: 'Duyduğun yapıyı doğru sırayla bulmaya çalış.',
+    previewUnits: [
+      _joinUnit('Cim', SoundMarkType.otre),
+      _joinUnit('Dal', SoundMarkType.ustun),
+    ],
+    units: [
+      _joinUnit('Cim', SoundMarkType.otre),
+      _joinUnit('Dal', SoundMarkType.ustun),
+    ],
+    matchPool: [
+      _joinUnit('Dal', SoundMarkType.ustun),
+      _joinUnit('Cim', SoundMarkType.otre),
+    ],
+    quizOptions: [
+      [
+        _joinUnit('Dal', SoundMarkType.ustun),
+        _joinUnit('Cim', SoundMarkType.otre),
+      ],
+      [
+        _joinUnit('Cim', SoundMarkType.otre),
+        _joinUnit('Dal', SoundMarkType.ustun),
+      ],
+      [
+        _joinUnit('Cim', SoundMarkType.ustun),
+        _joinUnit('Dal', SoundMarkType.otre),
+      ],
+    ],
+    correctOptionIndex: 1,
+    introText: 'Bu derste kulağımızı biraz daha dikkatle kullanacağız.',
+    firstStepText: 'İlk harfimiz Cim sesi.',
+    secondStepText: 'Yanına Dal sesi gelecek.',
+    listenPrompt: 'Dinleyelim, sonra doğru sırayı bulalım.',
+    matchPrompt: 'Duyduğun sırayı kurmaya çalış.',
+    quizPrompt: 'Dinlediğin yapı hangisi?',
+    completionText: 'Dinleyip doğru birleşimi buldun.',
+  ),
+  JoiningLessonItem(
+    id: 'joining-8',
+    title: 'Karışık Alıştırma',
+    description: 'Öğrendiğin küçük yapıları birlikte tekrar edelim.',
+    previewUnits: [
+      _joinUnit('Dal', SoundMarkType.esre),
+      _joinUnit('Be', SoundMarkType.otre),
+      _joinUnit('Te', SoundMarkType.ustun),
+    ],
+    units: [
+      _joinUnit('Dal', SoundMarkType.esre),
+      _joinUnit('Be', SoundMarkType.otre),
+      _joinUnit('Te', SoundMarkType.ustun),
+    ],
+    matchPool: [
+      _joinUnit('Te', SoundMarkType.ustun),
+      _joinUnit('Dal', SoundMarkType.esre),
+      _joinUnit('Be', SoundMarkType.otre),
+    ],
+    quizOptions: [
+      [
+        _joinUnit('Dal', SoundMarkType.esre),
+        _joinUnit('Be', SoundMarkType.otre),
+        _joinUnit('Te', SoundMarkType.ustun),
+      ],
+      [
+        _joinUnit('Be', SoundMarkType.otre),
+        _joinUnit('Dal', SoundMarkType.esre),
+        _joinUnit('Te', SoundMarkType.ustun),
+      ],
+      [
+        _joinUnit('Dal', SoundMarkType.ustun),
+        _joinUnit('Be', SoundMarkType.esre),
+        _joinUnit('Te', SoundMarkType.otre),
+      ],
+    ],
+    correctOptionIndex: 0,
+    introText:
+        'Şimdi birkaç küçük yapıyı birlikte sakin bir tekrar turuna çıkarıyoruz.',
+    firstStepText: 'İlk sesimiz Dal ile başlıyor.',
+    secondStepText: 'Yanına iki küçük ses daha gelecek.',
+    listenPrompt: 'Bu karışık yapıyı birlikte dinleyelim.',
+    matchPrompt: 'Harfleri doğru sırayla yerleştirelim.',
+    quizPrompt: 'Karışık alıştırmadaki doğru yapı hangisi?',
+    completionText: 'Karışık tekrar dersini tamamladın.',
+  ),
+];
+
+final wordLessons = <WordLessonItem>[
+  _wordLesson(
+    id: 'word-1',
+    title: 'İlk Kelimeler',
+    description: 'Kapı kelimesiyle ilk küçük okuma adımını atalım.',
+    arabicWord: 'بَاب',
+    meaningLabelTr: 'Kapı',
+    icon: Icons.meeting_room_rounded,
+    audioUnits: [
+      _joinUnit('Be', SoundMarkType.ustun),
+      _joinUnit('Elif', SoundMarkType.ustun),
+      _joinUnit('Be', SoundMarkType.ustun),
+    ],
+    quizOptions: ['بَاب', 'تَاج', 'يَد'],
+    correctOptionIndex: 0,
+    orderParts: ['ب', 'ا', 'ب'],
+    shuffledOrderParts: ['ا', 'ب', 'ب'],
+  ),
+  _wordLesson(
+    id: 'word-2',
+    title: 'Gör ve Dinle',
+    description: 'Ev kelimesini dinleyip sakin sakin görelim.',
+    arabicWord: 'بَيْت',
+    meaningLabelTr: 'Ev',
+    icon: Icons.home_rounded,
+    audioUnits: [
+      _joinUnit('Be', SoundMarkType.ustun),
+      _joinUnit('Ye', SoundMarkType.esre),
+      _joinUnit('Te', SoundMarkType.ustun),
+    ],
+    quizOptions: ['بَيْت', 'نَار', 'قَمَر'],
+    correctOptionIndex: 0,
+    orderParts: ['ب', 'ي', 'ت'],
+    shuffledOrderParts: ['ت', 'ب', 'ي'],
+  ),
+  _wordLesson(
+    id: 'word-3',
+    title: 'Aynı Kelimeyi Bul',
+    description: 'El kelimesini görüp doğru kartı seçelim.',
+    arabicWord: 'يَد',
+    meaningLabelTr: 'El',
+    icon: Icons.back_hand_rounded,
+    audioUnits: [
+      _joinUnit('Ye', SoundMarkType.ustun),
+      _joinUnit('Dal', SoundMarkType.ustun),
+    ],
+    quizOptions: ['تَاج', 'يَد', 'وَرْد'],
+    correctOptionIndex: 1,
+    orderParts: ['ي', 'د'],
+    shuffledOrderParts: ['د', 'ي'],
+  ),
+  _wordLesson(
+    id: 'word-4',
+    title: 'Görselden Doğru Kelimeyi Seç',
+    description: 'Taç görseliyle doğru kelimeyi eşleştirelim.',
+    arabicWord: 'تَاج',
+    meaningLabelTr: 'Taç',
+    icon: Icons.workspace_premium_rounded,
+    audioUnits: [
+      _joinUnit('Te', SoundMarkType.ustun),
+      _joinUnit('Elif', SoundMarkType.ustun),
+      _joinUnit('Cim', SoundMarkType.ustun),
+    ],
+    quizOptions: ['تَاج', 'سَمَك', 'بَاب'],
+    correctOptionIndex: 0,
+    orderParts: ['ت', 'ا', 'ج'],
+    shuffledOrderParts: ['ج', 'ت', 'ا'],
+  ),
+  _wordLesson(
+    id: 'word-5',
+    title: 'Harfleri Sıraya Koy',
+    description: 'Gül kelimesinin harflerini doğru sıraya dizelim.',
+    arabicWord: 'وَرْد',
+    meaningLabelTr: 'Gül',
+    icon: Icons.local_florist_rounded,
+    audioUnits: [
+      _joinUnit('Vav', SoundMarkType.otre),
+      _joinUnit('Ra', SoundMarkType.ustun),
+      _joinUnit('Dal', SoundMarkType.ustun),
+    ],
+    quizOptions: ['وَرْد', 'نَار', 'قَمَر'],
+    correctOptionIndex: 0,
+    orderParts: ['و', 'ر', 'د'],
+    shuffledOrderParts: ['ر', 'د', 'و'],
+  ),
+  _wordLesson(
+    id: 'word-6',
+    title: 'Dinle ve Kelimeyi Bul',
+    description: 'Ateş kelimesini dinleyip doğru kartı bulalım.',
+    arabicWord: 'نَار',
+    meaningLabelTr: 'Ateş',
+    icon: Icons.local_fire_department_rounded,
+    audioUnits: [
+      _joinUnit('Nun', SoundMarkType.ustun),
+      _joinUnit('Elif', SoundMarkType.ustun),
+      _joinUnit('Ra', SoundMarkType.ustun),
+    ],
+    quizOptions: ['قَمَر', 'نَار', 'بَيْت'],
+    correctOptionIndex: 1,
+    orderParts: ['ن', 'ا', 'ر'],
+    shuffledOrderParts: ['ر', 'ن', 'ا'],
+  ),
+  _wordLesson(
+    id: 'word-7',
+    title: 'Küçük Karışık Okuma',
+    description: 'Balık kelimesiyle biraz daha dikkatli bakalım.',
+    arabicWord: 'سَمَك',
+    meaningLabelTr: 'Balık',
+    icon: Icons.set_meal_rounded,
+    audioUnits: [
+      _joinUnit('Sin', SoundMarkType.ustun),
+      _joinUnit('Mim', SoundMarkType.ustun),
+      _joinUnit('Kef', SoundMarkType.ustun),
+    ],
+    quizOptions: ['سَمَك', 'تَاج', 'يَد'],
+    correctOptionIndex: 0,
+    orderParts: ['س', 'م', 'ك'],
+    shuffledOrderParts: ['م', 'ك', 'س'],
+  ),
+  _wordLesson(
+    id: 'word-8',
+    title: 'Kelime Rozeti',
+    description: 'Ay kelimesiyle ilk kelime tekrarımızı tamamlayalım.',
+    arabicWord: 'قَمَر',
+    meaningLabelTr: 'Ay',
+    icon: Icons.dark_mode_rounded,
+    audioUnits: [
+      _joinUnit('Kaf', SoundMarkType.ustun),
+      _joinUnit('Mim', SoundMarkType.ustun),
+      _joinUnit('Ra', SoundMarkType.ustun),
+    ],
+    quizOptions: ['بَاب', 'قَمَر', 'وَرْد'],
+    correctOptionIndex: 1,
+    orderParts: ['ق', 'م', 'ر'],
+    shuffledOrderParts: ['ر', 'ق', 'م'],
+  ),
+];
+
+const letterFormsGardenLetterThreshold = 5;
+const letterFormsGardenSoundThreshold = 3;
+const letterFormsGardenAlwaysOpenCount = 3;
+const joiningGardenLetterFormThreshold = 3;
+const letterFormLessonStepCount = 7;
+
+LetterFormItem _letterForm(
+  String name,
+  String baseGlyph, {
+  required String isolatedForm,
+  required String? initialForm,
+  required String? medialForm,
+  required String finalForm,
+  required bool joinsToNext,
+  required String note,
+}) {
+  return LetterFormItem(
+    name: name,
+    baseGlyph: baseGlyph,
+    isolatedForm: isolatedForm,
+    initialForm: initialForm,
+    medialForm: medialForm,
+    finalForm: finalForm,
+    joinsToNext: joinsToNext,
+    note: note,
+  );
+}
+
+final letterForms = <LetterFormItem>[
+  _letterForm(
+    'Elif',
+    'ا',
+    isolatedForm: 'ا',
+    initialForm: null,
+    medialForm: null,
+    finalForm: 'ﺎ',
+    joinsToNext: false,
+    note: 'Bu harf sonrakine bağlanmayı sevmez.',
+  ),
+  _letterForm(
+    'Be',
+    'ب',
+    isolatedForm: 'ب',
+    initialForm: 'ﺑ',
+    medialForm: 'ﺒ',
+    finalForm: 'ﺐ',
+    joinsToNext: true,
+    note: 'Bu harf çoğu zaman yanındaki harfe bağlanır.',
+  ),
+  _letterForm(
+    'Te',
+    'ت',
+    isolatedForm: 'ت',
+    initialForm: 'ﺗ',
+    medialForm: 'ﺘ',
+    finalForm: 'ﺖ',
+    joinsToNext: true,
+    note: 'Bu harf bağlanınca gövdesini korur, noktaları kalır.',
+  ),
+  _letterForm(
+    'Se',
+    'ث',
+    isolatedForm: 'ث',
+    initialForm: 'ﺛ',
+    medialForm: 'ﺜ',
+    finalForm: 'ﺚ',
+    joinsToNext: true,
+    note: 'Bu harf bağlanınca da üç noktasıyla tanınır.',
+  ),
+  _letterForm(
+    'Cim',
+    'ج',
+    isolatedForm: 'ج',
+    initialForm: 'ﺟ',
+    medialForm: 'ﺠ',
+    finalForm: 'ﺞ',
+    joinsToNext: true,
+    note: 'Yuvarlak gövdesiyle bağlanınca biçimi değişebilir.',
+  ),
+  _letterForm(
+    'Ha',
+    'ح',
+    isolatedForm: 'ح',
+    initialForm: 'ﺣ',
+    medialForm: 'ﺤ',
+    finalForm: 'ﺢ',
+    joinsToNext: true,
+    note: 'Bu harf sessizce uzanır ve bağlanabilir.',
+  ),
+  _letterForm(
+    'Hı',
+    'خ',
+    isolatedForm: 'خ',
+    initialForm: 'ﺧ',
+    medialForm: 'ﺨ',
+    finalForm: 'ﺦ',
+    joinsToNext: true,
+    note: 'Üst noktasıyla bağlansa da kolay tanınır.',
+  ),
+  _letterForm(
+    'Dal',
+    'د',
+    isolatedForm: 'د',
+    initialForm: null,
+    medialForm: null,
+    finalForm: 'ﺪ',
+    joinsToNext: false,
+    note: 'Bu harf sonrakine bağlanmaz.',
+  ),
+  _letterForm(
+    'Zel',
+    'ذ',
+    isolatedForm: 'ذ',
+    initialForm: null,
+    medialForm: null,
+    finalForm: 'ﺬ',
+    joinsToNext: false,
+    note: 'Bu harf tek başına durmayı sever.',
+  ),
+  _letterForm(
+    'Ra',
+    'ر',
+    isolatedForm: 'ر',
+    initialForm: null,
+    medialForm: null,
+    finalForm: 'ﺮ',
+    joinsToNext: false,
+    note: 'Bu harf sonrakine el uzatmaz.',
+  ),
+  _letterForm(
+    'Ze',
+    'ز',
+    isolatedForm: 'ز',
+    initialForm: null,
+    medialForm: null,
+    finalForm: 'ﺰ',
+    joinsToNext: false,
+    note: 'Bu harf de kendinden sonrakine bağlanmaz.',
+  ),
+  _letterForm(
+    'Sin',
+    'س',
+    isolatedForm: 'س',
+    initialForm: 'ﺳ',
+    medialForm: 'ﺴ',
+    finalForm: 'ﺲ',
+    joinsToNext: true,
+    note: 'Uzayan dişli yapısıyla akışı gösterir.',
+  ),
+  _letterForm(
+    'Şın',
+    'ش',
+    isolatedForm: 'ش',
+    initialForm: 'ﺷ',
+    medialForm: 'ﺸ',
+    finalForm: 'ﺶ',
+    joinsToNext: true,
+    note: 'Sin gibi uzar, üstündeki noktalarla ayrılır.',
+  ),
+  _letterForm(
+    'Sad',
+    'ص',
+    isolatedForm: 'ص',
+    initialForm: 'ﺻ',
+    medialForm: 'ﺼ',
+    finalForm: 'ﺺ',
+    joinsToNext: true,
+    note: 'Kalın gövdeli harfler bağlanınca akışlı görünür.',
+  ),
+  _letterForm(
+    'Dad',
+    'ض',
+    isolatedForm: 'ض',
+    initialForm: 'ﺿ',
+    medialForm: 'ﻀ',
+    finalForm: 'ﺾ',
+    joinsToNext: true,
+    note: 'Yan bağlandığında gövdesi uzar, noktası kalır.',
+  ),
+  _letterForm(
+    'Tı',
+    'ط',
+    isolatedForm: 'ط',
+    initialForm: 'ﻃ',
+    medialForm: 'ﻄ',
+    finalForm: 'ﻂ',
+    joinsToNext: true,
+    note: 'Kalın yapılı harfler bağlanınca daha akışkan görünür.',
+  ),
+  _letterForm(
+    'Zı',
+    'ظ',
+    isolatedForm: 'ظ',
+    initialForm: 'ﻇ',
+    medialForm: 'ﻈ',
+    finalForm: 'ﻆ',
+    joinsToNext: true,
+    note: 'Tı’ya benzer ama noktasıyla ayrılır.',
+  ),
+  _letterForm(
+    'Ayn',
+    'ع',
+    isolatedForm: 'ع',
+    initialForm: 'ﻋ',
+    medialForm: 'ﻌ',
+    finalForm: 'ﻊ',
+    joinsToNext: true,
+    note: 'Bu harf farklı yerlerde belirgin biçimde değişir.',
+  ),
+  _letterForm(
+    'Gayn',
+    'غ',
+    isolatedForm: 'غ',
+    initialForm: 'ﻏ',
+    medialForm: 'ﻐ',
+    finalForm: 'ﻎ',
+    joinsToNext: true,
+    note: 'Ayn’a benzer, üst noktasıyla ayrılır.',
+  ),
+  _letterForm(
+    'Fe',
+    'ف',
+    isolatedForm: 'ف',
+    initialForm: 'ﻓ',
+    medialForm: 'ﻔ',
+    finalForm: 'ﻒ',
+    joinsToNext: true,
+    note: 'Üst noktalı bu harf bağlanınca rahatça akabilir.',
+  ),
+  _letterForm(
+    'Kaf',
+    'ق',
+    isolatedForm: 'ق',
+    initialForm: 'ﻗ',
+    medialForm: 'ﻘ',
+    finalForm: 'ﻖ',
+    joinsToNext: true,
+    note: 'İki noktalı yapısı bağlanırken de fark edilir.',
+  ),
+  _letterForm(
+    'Kef',
+    'ك',
+    isolatedForm: 'ك',
+    initialForm: 'ﻛ',
+    medialForm: 'ﻜ',
+    finalForm: 'ﻚ',
+    joinsToNext: true,
+    note: 'Başta ve ortada daha uzayan bir görünüş alır.',
+  ),
+  _letterForm(
+    'Lam',
+    'ل',
+    isolatedForm: 'ل',
+    initialForm: 'ﻟ',
+    medialForm: 'ﻠ',
+    finalForm: 'ﻞ',
+    joinsToNext: true,
+    note: 'Uzun sapı bağlanınca akış oluşturur.',
+  ),
+  _letterForm(
+    'Mim',
+    'م',
+    isolatedForm: 'م',
+    initialForm: 'ﻣ',
+    medialForm: 'ﻤ',
+    finalForm: 'ﻢ',
+    joinsToNext: true,
+    note: 'Yuvarlak gövdesi sonda farklı görünür.',
+  ),
+  _letterForm(
+    'Nun',
+    'ن',
+    isolatedForm: 'ن',
+    initialForm: 'ﻧ',
+    medialForm: 'ﻨ',
+    finalForm: 'ﻦ',
+    joinsToNext: true,
+    note: 'Noktalı yapı bağlanırken de kolay seçilir.',
+  ),
+  _letterForm(
+    'Vav',
+    'و',
+    isolatedForm: 'و',
+    initialForm: null,
+    medialForm: null,
+    finalForm: 'ﻮ',
+    joinsToNext: false,
+    note: 'Bu harf sonrakine bağlanmaz.',
+  ),
+  _letterForm(
+    'He',
+    'ه',
+    isolatedForm: 'ه',
+    initialForm: 'ﻫ',
+    medialForm: 'ﻬ',
+    finalForm: 'ﻪ',
+    joinsToNext: true,
+    note: 'Bu harfin sonda görünüşü daha kapalı olabilir.',
+  ),
+  _letterForm(
+    'Ye',
+    'ي',
+    isolatedForm: 'ي',
+    initialForm: 'ﻳ',
+    medialForm: 'ﻴ',
+    finalForm: 'ﻲ',
+    joinsToNext: true,
+    note: 'Alt noktalarıyla sonda ve ortada farklı görünür.',
+  ),
+];
+
+LetterFormItem letterFormByName(String name) {
+  return letterForms.firstWhere((item) => item.name == name);
+}
+
+LetterFormQuizOption _formQuiz(String display, [String? caption]) {
+  return LetterFormQuizOption(display: display, caption: caption);
+}
+
+String letterFormDescription(LetterFormItem item) {
+  return item.joinsToNext
+      ? '${item.name} harfi kelimenin yerine göre biraz değişebilir.'
+      : '${item.name} harfi bazen kendi halinde durmayı sever.';
+}
+
+String letterFormIntroText(LetterFormItem item) {
+  return item.joinsToNext
+      ? 'Bu harf bazen farklı yerlerde biraz değişir.'
+      : 'Bu harf bazen tek başına durmayı sever ve sonrakine bağlanmaz.';
+}
+
+String letterFormDisplayInitial(LetterFormItem item) {
+  if (item.initialForm == null) return item.isolatedForm;
+  return '${item.initialForm}\u0640';
+}
+
+String letterFormDisplayMedial(LetterFormItem item) {
+  if (item.medialForm == null) return '\u0640${item.finalForm}';
+  return '\u0640${item.medialForm}\u0640';
+}
+
+String letterFormDisplayFinal(LetterFormItem item) {
+  return '\u0640${item.finalForm}';
+}
+
+String letterFormQuizPrompt(LetterFormItem item) {
+  return item.joinsToNext
+      ? 'Hangisi ${item.name} harfinin ortada hali?'
+      : 'Hangisi ${item.name} harfinin sonda hali?';
+}
+
+List<LetterFormQuizOption> letterFormQuizOptions(LetterFormItem item) {
+  return [
+    _formQuiz(item.isolatedForm, 'Tek'),
+    _formQuiz(letterFormDisplayInitial(item), 'Başta'),
+    _formQuiz(letterFormDisplayMedial(item), 'Ortada'),
+    _formQuiz(letterFormDisplayFinal(item), 'Sonda'),
+  ];
+}
+
+int letterFormCorrectOptionIndex(LetterFormItem item) {
+  return item.joinsToNext ? 2 : 3;
+}
+
+final letterFormLessons = <LetterFormLessonItem>[
+  for (final item in letterForms)
+    LetterFormLessonItem(
+      id: 'form-${item.name.toLowerCase()}',
+      title: item.name,
+      description: letterFormDescription(item),
+      focusLetterName: item.name,
+      relatedLetterNames: const [],
+      introText: letterFormIntroText(item),
+      quizPrompt: letterFormQuizPrompt(item),
+      quizOptions: letterFormQuizOptions(item),
+      correctOptionIndex: letterFormCorrectOptionIndex(item),
+      completionText: '${item.name} harfinin hallerini öğrendin.',
+    ),
+];
+
+LetterFormLessonItem letterFormLessonById(String id) {
+  return letterFormLessons.firstWhere((lesson) => lesson.id == id);
+}
+
+LetterFormLessonItem? nextLetterFormLessonAfter(String id) {
+  final index = letterFormLessons.indexWhere((lesson) => lesson.id == id);
+  if (index == -1 || index >= letterFormLessons.length - 1) return null;
+  return letterFormLessons[index + 1];
+}
 
 class ValueItem {
   const ValueItem({
@@ -1432,7 +2891,7 @@ const ezbers = <EzberItem>[
     parentHelp:
         'Çocuğa kısa ve yavaş tekrar yaptırın. Önce ezber değil, doğru duyma hedeflenmeli.',
     estimatedMinutes: 2,
-    arabic: 'اَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيمِ',
+    arabic: 'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ',
     transliteration: 'Eûzü billâhi mine’ş-şeytâni’r-racîm.',
     meaning: 'Kovulmuş şeytanın şerrinden Allah’a sığınırım.',
     sourceLabel: 'Diyanet İşleri Başkanlığı',
@@ -1452,7 +2911,7 @@ const ezbers = <EzberItem>[
     parentHelp:
         'Yemekten önce, derse başlarken ve günlük işlerde tekrar ettirin.',
     estimatedMinutes: 2,
-    arabic: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحٖيمِ',
+    arabic: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
     transliteration: 'Bismillâhirrahmânirrahîm',
     meaning: 'Rahmân ve rahîm olan Allah’ın adıyla.',
     sourceLabel: 'Diyanet İşleri Başkanlığı',
@@ -1473,7 +2932,7 @@ const ezbers = <EzberItem>[
         'Tek seferde tam ezber beklemeyin. Kısa bölümlere ayırarak tekrar yaptırın.',
     estimatedMinutes: 5,
     arabic:
-        'سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلَا إِلَهَ غَيْرُكَ',
+        'سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ\nوَتَبَارَكَ اسْمُكَ وَتَعَالَىٰ جَدُّكَ\nوَلَا إِلَٰهَ غَيْرُكَ',
     transliteration:
         'Subhânekellâhumme ve bihamdik ve tebârakesmuk ve teâlâ cedduk ve lâ ilâhe gayruk.',
     meaning:
@@ -1496,7 +2955,7 @@ const ezbers = <EzberItem>[
         'Her gün kısa bölüm tekrarlarıyla ilerlemek, tek oturuşta ezberletmekten daha uygundur.',
     estimatedMinutes: 8,
     arabic:
-        'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحٖيمِ\nاَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمٖينَۙ\nاَلرَّحْمٰنِ الرَّحٖيمِۙ\nمَالِكِ يَوْمِ الدّٖينِۜ\nاِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعٖينُۜ\nاِهْدِنَا الصِّرَاطَ الْمُسْتَقٖيمَۙ\nصِرَاطَ الَّذٖينَ اَنْعَمْتَ عَلَيْهِمْۙ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّٓالّٖينَ',
+        'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ\nالرَّحْمَٰنِ الرَّحِيمِ\nمَالِكِ يَوْمِ الدِّينِ\nإِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ\nاهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ\nصِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ',
     transliteration:
         'Elhamdülillâhi Rabbi’l-âlemîn. Er-Rahmâni’r-Rahîm. Mâliki yevmi’d-dîn. İyyâke na’büdü ve iyyâke neste’în. İhdine’s-sırâta’l-müstagîm. Sırâta’l-lezîne en’amte aleyhim. Ğayri’l-mağdûbi aleyhim ve le’d-dâllîn.',
     meaning:
@@ -1518,7 +2977,7 @@ const ezbers = <EzberItem>[
     parentHelp: 'Önce dinletin, sonra cümle cümle tekrar ettirin.',
     estimatedMinutes: 4,
     arabic:
-        'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّح۪يمِ\nقُلْ هُوَ اللّٰهُ اَحَدٌۚ\nاَللّٰهُ الصَّمَدُۚ\nلَمْ يَلِدْ وَلَمْ يُولَدْۙ\nوَلَمْ يَكُنْ لَهُ كُفُوًا اَحَدٌ',
+        'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ هُوَ اللَّهُ أَحَدٌ\nاللَّهُ الصَّمَدُ\nلَمْ يَلِدْ وَلَمْ يُولَدْ\nوَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ',
     transliteration:
         'Gul hüvallâhu ehad. Allâhü’s-samed. Lem yelid ve lem yûled. Ve lem yekül lehû küfüven ehad.',
     meaning:
@@ -1540,7 +2999,7 @@ const ezbers = <EzberItem>[
     parentHelp: 'Uyumadan önce birlikte tekrar etmek kalıcılığı artırabilir.',
     estimatedMinutes: 5,
     arabic:
-        'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّح۪يمِ\nقُلْ اَعُوذُ بِرَبِّ الْفَلَقِۙ\nمِنْ شَرِّ مَا خَلَقَۙ\nوَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَۙ\nوَمِنْ شَرِّ النَّفَّاثَاتِ فِى الْعُقَدِۙ\nوَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ',
+        'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ\nمِن شَرِّ مَا خَلَقَ\nوَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ\nوَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ\nوَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ',
     transliteration:
         'Gul e’ûzü bi-Rabbi’l-felag. Min şerri mâ halak. Ve min şerri ğâsıgın izâ vegab. Ve min şerri’n-neffâsâti fi’l-ukad. Ve min şerri hâsidin izâ hased.',
     meaning:
@@ -1563,7 +3022,7 @@ const ezbers = <EzberItem>[
         'Felak ve Nas’ı birlikte tekrar etmek çocuğun bağ kurmasını kolaylaştırır.',
     estimatedMinutes: 5,
     arabic:
-        'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّح۪يمِ\nقُلْ اَعُوذُ بِرَبِّ النَّاسِۙ\nمَلِكِ النَّاسِۙ\nاِلٰهِ النَّاسِۙ\nمِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِۙ\nاَلَّذٖى يُوَسْوِسُ فٖى صُدُورِ النَّاسِۙ\nمِنَ الْجِنَّةِ وَالنَّاسِ',
+        'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ النَّاسِ\nمَلِكِ النَّاسِ\nإِلَٰهِ النَّاسِ\nمِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ\nالَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ\nمِنَ الْجِنَّةِ وَالنَّاسِ',
     transliteration:
         'Gul e’ûzü bi-Rabbi’n-nâs. Meliki’n-nâs. İlâhi’n-nâs. Min şerri’l-vesvâsi’l-hannâs. Ellezî yüvesvisü fî sudûri’n-nâs. Mine’l-cinneti ve’n-nâs.',
     meaning:
@@ -1585,7 +3044,7 @@ const ezbers = <EzberItem>[
     parentHelp: 'Önce ilk cümleyi yerleştirin, sonra diğer bölümlere geçin.',
     estimatedMinutes: 7,
     arabic:
-        'التَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللّٰهِ الصَّالِحِينَ أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ',
+        'التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ\nالسَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ\nالسَّلَامُ عَلَيْنَا وَعَلَىٰ عِبَادِ اللَّهِ الصَّالِحِينَ\nأَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ',
     transliteration:
         'Ettehiyyâtülillâhi vesselevâtü vettayyibât. Esselâmü aleyke eyyühen-Nebiyyü ve rahmetullâhi ve berakâtüh. Esselâmü aleynâ ve alâ ibâdillâhi’s-sâlihîn. Eşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden abdühû ve Rasûlüh.',
     meaning:
@@ -1608,7 +3067,7 @@ const ezbers = <EzberItem>[
         'Ettehiyyatü oturduktan sonra bu duaya geçmek daha rahat öğrenme sağlar.',
     estimatedMinutes: 6,
     arabic:
-        'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ',
+        'اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ\nوَعَلَىٰ آلِ مُحَمَّدٍ\nكَمَا صَلَّيْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ\nإِنَّكَ حَمِيدٌ مَجِيدٌ',
     transliteration:
         'Allâhümme salli alâ Muhammedin ve alâ âli Muhammed. Kemâ salleyte alâ İbrâhîme ve alâ âli İbrâhîm. İnneke hamîdün mecîd.',
     meaning:
@@ -1631,7 +3090,7 @@ const ezbers = <EzberItem>[
         'Salli ve Bârik dualarını peş peşe kısa tekrar bloklarıyla çalıştırın.',
     estimatedMinutes: 6,
     arabic:
-        'اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ',
+        'اللَّهُمَّ بَارِكْ عَلَىٰ مُحَمَّدٍ\nوَعَلَىٰ آلِ مُحَمَّدٍ\nكَمَا بَارَكْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ\nإِنَّكَ حَمِيدٌ مَجِيدٌ',
     transliteration:
         'Allâhümme bârik alâ Muhammedin ve alâ âli Muhammed. Kemâ bârekte alâ İbrâhîme ve alâ âli İbrâhîm. İnneke hamîdün mecîd.',
     meaning:
@@ -1654,7 +3113,7 @@ const ezbers = <EzberItem>[
         'Bu iki kısa duayı tek kartta ve tek ses kaydıyla birlikte tekrar ettirin.',
     estimatedMinutes: 5,
     arabic:
-        'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْاٰخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ\n\nرَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ',
+        'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً\nوَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ\n\nرَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ\nوَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ',
     transliteration:
         'Rabbenâ âtinâ fi’d-dünyâ haseneten ve fi’l-âhirati haseneten ve kınâ azâbe’n-nâr.\n\nRabbenâğfirlî ve li-vâlideyye ve li’l-mü’minîne yevme yekûmü’l-hisâb.',
     meaning:
@@ -1677,7 +3136,7 @@ const ezbers = <EzberItem>[
         'Ayetel Kürsi için uzun oturum yerine günlere bölünmüş tekrar planı kullanın.',
     estimatedMinutes: 10,
     arabic:
-        'اَللّٰهُ لَٓا اِلٰهَ اِلَّا هُوَۚ اَلْحَىُّ الْقَيُّومُۚ لَا تَاْخُذُهُ سِنَةٌ وَلَا نَوْمٌۜ لَهُ مَا فِى السَّمٰوَاتِ وَمَا فِى الْاَرْضِۜ مَنْ ذَا الَّذٖى يَشْفَعُ عِنْدَهُٓ اِلَّا بِاِذْنِهٖۜ يَعْلَمُ مَا بَيْنَ اَيْدٖيهِمْ وَمَا خَلْفَهُمْۚ وَلَا يُحٖيطُونَ بِشَىْءٍ مِنْ عِلْمِهٖٓ اِلَّا بِمَا شَٓاءَۚ وَسِعَ كُرْسِيُّهُ السَّمٰوَاتِ وَالْاَرْضَۚ وَلَا يَؤُ۫دُهُ حِفْظُهُمَاۚ وَهُوَ الْعَلِىُّ الْعَظٖيمُ',
+        'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ ۚ\nالْحَيُّ الْقَيُّومُ ۚ\nلَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ\nلَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ\nمَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ\nيَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ\nوَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ\nوَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ\nوَلَا يَئُودُهُ حِفْظُهُمَا ۚ\nوَهُوَ الْعَلِيُّ الْعَظِيمُ',
     transliteration:
         'Allâhü lâ ilâhe illâ hû. El-hayyü’l-kayyûm. Lâ te’huzühû sinetün ve lâ nevm. Lehû mâ fi’s-semâvâti ve mâ fi’l-ard. Men zellezî yeşfeu indehû illâ bi-iznih. Ya’lemü mâ beyne eydîhim ve mâ halfehüm. Ve lâ yühîtûne bi-şey’in min ilmihî illâ bimâ şâ’. Vesia kürsiyyühü’s-semâvâti ve’l-ard. Ve lâ yeûdühû hıfzuhümâ ve hüve’l-aliyyü’l-azîm.',
     meaning:
@@ -1839,6 +3298,14 @@ class _MinikSayeShellState extends State<MinikSayeShell> {
   ChildProfile profile = initialChildProfile;
   bool hasOnboardedChild = false;
   final Set<int> completedChildLetters = <int>{};
+  final Set<String> completedSoundLessonIds = <String>{};
+  final Map<String, int> soundLessonProgressById = <String, int>{};
+  final Set<String> completedLetterFormLessonIds = <String>{};
+  final Map<String, int> letterFormLessonProgressById = <String, int>{};
+  final Set<String> completedJoiningLessonIds = <String>{};
+  final Map<String, int> joiningLessonProgressById = <String, int>{};
+  final Set<String> completedWordLessonIds = <String>{};
+  final Map<String, int> wordLessonProgressById = <String, int>{};
   final Set<String> completedValueNames = <String>{};
   final Set<String> completedDuaIds = <String>{};
   final Set<String> completedEzberIds = <String>{};
@@ -1860,6 +3327,14 @@ class _MinikSayeShellState extends State<MinikSayeShell> {
       'hasOnboardedChild': hasOnboardedChild,
       'profile': profile.toJson(),
       'completedChildLetters': completedChildLetters.toList(),
+      'completedSoundLessonIds': completedSoundLessonIds.toList(),
+      'soundLessonProgressById': soundLessonProgressById,
+      'completedLetterFormLessonIds': completedLetterFormLessonIds.toList(),
+      'letterFormLessonProgressById': letterFormLessonProgressById,
+      'completedJoiningLessonIds': completedJoiningLessonIds.toList(),
+      'joiningLessonProgressById': joiningLessonProgressById,
+      'completedWordLessonIds': completedWordLessonIds.toList(),
+      'wordLessonProgressById': wordLessonProgressById,
       'completedValueNames': completedValueNames.toList(),
       'completedDuaIds': completedDuaIds.toList(),
       'completedEzberIds': completedEzberIds.toList(),
@@ -1895,6 +3370,36 @@ class _MinikSayeShellState extends State<MinikSayeShell> {
           (json['completedValueNames'] as List<dynamic>? ?? const [])
               .map((item) => item as String)
               .toSet();
+      final restoredSoundLessonIds =
+          (json['completedSoundLessonIds'] as List<dynamic>? ?? const [])
+              .map((item) => item as String)
+              .toSet();
+      final restoredSoundLessonProgress =
+          (json['soundLessonProgressById'] as Map<String, dynamic>? ?? const {})
+              .map((key, value) => MapEntry(key, (value as num).toInt()));
+      final restoredLetterFormLessonIds =
+          (json['completedLetterFormLessonIds'] as List<dynamic>? ?? const [])
+              .map((item) => item as String)
+              .toSet();
+      final restoredLetterFormLessonProgress =
+          (json['letterFormLessonProgressById'] as Map<String, dynamic>? ??
+                  const {})
+              .map((key, value) => MapEntry(key, (value as num).toInt()));
+      final restoredJoiningLessonIds =
+          (json['completedJoiningLessonIds'] as List<dynamic>? ?? const [])
+              .map((item) => item as String)
+              .toSet();
+      final restoredJoiningLessonProgress =
+          (json['joiningLessonProgressById'] as Map<String, dynamic>? ??
+                  const {})
+              .map((key, value) => MapEntry(key, (value as num).toInt()));
+      final restoredWordLessonIds =
+          (json['completedWordLessonIds'] as List<dynamic>? ?? const [])
+              .map((item) => item as String)
+              .toSet();
+      final restoredWordLessonProgress =
+          (json['wordLessonProgressById'] as Map<String, dynamic>? ?? const {})
+              .map((key, value) => MapEntry(key, (value as num).toInt()));
       final restoredDuaIds =
           (json['completedDuaIds'] as List<dynamic>? ?? const [])
               .map((item) => item as String)
@@ -1925,6 +3430,30 @@ class _MinikSayeShellState extends State<MinikSayeShell> {
         completedValueNames
           ..clear()
           ..addAll(restoredValueNames);
+        completedSoundLessonIds
+          ..clear()
+          ..addAll(restoredSoundLessonIds);
+        soundLessonProgressById
+          ..clear()
+          ..addAll(restoredSoundLessonProgress);
+        completedLetterFormLessonIds
+          ..clear()
+          ..addAll(restoredLetterFormLessonIds);
+        letterFormLessonProgressById
+          ..clear()
+          ..addAll(restoredLetterFormLessonProgress);
+        completedJoiningLessonIds
+          ..clear()
+          ..addAll(restoredJoiningLessonIds);
+        joiningLessonProgressById
+          ..clear()
+          ..addAll(restoredJoiningLessonProgress);
+        completedWordLessonIds
+          ..clear()
+          ..addAll(restoredWordLessonIds);
+        wordLessonProgressById
+          ..clear()
+          ..addAll(restoredWordLessonProgress);
         completedDuaIds
           ..clear()
           ..addAll(restoredDuaIds);
@@ -2020,6 +3549,130 @@ class _MinikSayeShellState extends State<MinikSayeShell> {
     if (completedChildLetters.contains(index)) return;
     setState(() => completedChildLetters.add(index));
     _recordChildActivity('Harf: ${letters[index].name}', points: 5, minutes: 2);
+  }
+
+  void recordCompletedSoundLesson(String lessonId) {
+    final lesson = soundLessonById(lessonId);
+    if (completedSoundLessonIds.contains(lessonId)) return;
+    setState(() {
+      completedSoundLessonIds.add(lessonId);
+      soundLessonProgressById[lessonId] = soundLessonStepCount;
+    });
+    _recordChildActivity('Ses Bahçesi: ${lesson.title}', points: 6, minutes: 2);
+  }
+
+  void recordCompletedLetterFormLesson(String lessonId) {
+    final lesson = letterFormLessonById(lessonId);
+    if (completedLetterFormLessonIds.contains(lessonId)) return;
+    setState(() {
+      completedLetterFormLessonIds.add(lessonId);
+      letterFormLessonProgressById[lessonId] = letterFormLessonStepCount;
+    });
+    _recordChildActivity(
+      'Harf Halleri: ${lesson.title}',
+      points: 7,
+      minutes: 3,
+    );
+  }
+
+  void recordCompletedJoiningLesson(String lessonId) {
+    final lesson = joiningLessonById(lessonId);
+    if (completedJoiningLessonIds.contains(lessonId)) return;
+    setState(() {
+      completedJoiningLessonIds.add(lessonId);
+      joiningLessonProgressById[lessonId] = joiningLessonStepCount;
+    });
+    _recordChildActivity('Birleştirme: ${lesson.title}', points: 8, minutes: 3);
+  }
+
+  void recordCompletedWordLesson(String lessonId) {
+    final lesson = wordLessonById(lessonId);
+    if (completedWordLessonIds.contains(lessonId)) return;
+    setState(() {
+      completedWordLessonIds.add(lessonId);
+      wordLessonProgressById[lessonId] = wordLessonStepCount;
+    });
+    _recordChildActivity(
+      'Kelime: ${lesson.meaningLabelTr}',
+      points: 9,
+      minutes: 3,
+    );
+  }
+
+  void updateSoundLessonProgress(String lessonId, int step) {
+    final nextStep = step.clamp(1, soundLessonStepCount);
+    final currentStep = soundLessonProgressById[lessonId] ?? 0;
+    if (nextStep <= currentStep) return;
+    setState(() => soundLessonProgressById[lessonId] = nextStep);
+    unawaited(_persistAppState());
+  }
+
+  void updateJoiningLessonProgress(String lessonId, int step) {
+    final nextStep = step.clamp(1, joiningLessonStepCount);
+    final currentStep = joiningLessonProgressById[lessonId] ?? 0;
+    if (nextStep <= currentStep) return;
+    setState(() => joiningLessonProgressById[lessonId] = nextStep);
+    unawaited(_persistAppState());
+  }
+
+  void updateWordLessonProgress(String lessonId, int step) {
+    final nextStep = step.clamp(1, wordLessonStepCount);
+    final currentStep = wordLessonProgressById[lessonId] ?? 0;
+    if (nextStep <= currentStep) return;
+    setState(() => wordLessonProgressById[lessonId] = nextStep);
+    unawaited(_persistAppState());
+  }
+
+  void updateLetterFormLessonProgress(String lessonId, int step) {
+    final nextStep = step.clamp(1, letterFormLessonStepCount);
+    final currentStep = letterFormLessonProgressById[lessonId] ?? 0;
+    if (nextStep <= currentStep) return;
+    setState(() => letterFormLessonProgressById[lessonId] = nextStep);
+    unawaited(_persistAppState());
+  }
+
+  void openSoundLesson(BuildContext context, SoundLessonItem lesson) {
+    showSoundLessonFlow(
+      context,
+      lesson,
+      onComplete: recordCompletedSoundLesson,
+      onProgress: updateSoundLessonProgress,
+      nextLesson: nextSoundLessonAfter(lesson.id),
+      onOpenLesson: (nextLesson) => openSoundLesson(context, nextLesson),
+    );
+  }
+
+  void openLetterFormLesson(BuildContext context, LetterFormLessonItem lesson) {
+    showLetterFormLessonFlow(
+      context,
+      lesson,
+      onComplete: recordCompletedLetterFormLesson,
+      onProgress: updateLetterFormLessonProgress,
+      nextLesson: nextLetterFormLessonAfter(lesson.id),
+      onOpenLesson: (nextLesson) => openLetterFormLesson(context, nextLesson),
+    );
+  }
+
+  void openJoiningLesson(BuildContext context, JoiningLessonItem lesson) {
+    showJoiningLessonFlow(
+      context,
+      lesson,
+      onComplete: recordCompletedJoiningLesson,
+      onProgress: updateJoiningLessonProgress,
+      nextLesson: nextJoiningLessonAfter(lesson.id),
+      onOpenLesson: (nextLesson) => openJoiningLesson(context, nextLesson),
+    );
+  }
+
+  void openWordLesson(BuildContext context, WordLessonItem lesson) {
+    showWordLessonFlow(
+      context,
+      lesson,
+      onComplete: recordCompletedWordLesson,
+      onProgress: updateWordLessonProgress,
+      nextLesson: nextWordLessonAfter(lesson.id),
+      onOpenLesson: (nextLesson) => openWordLesson(context, nextLesson),
+    );
   }
 
   void recordCompletedValue(String valueName) {
@@ -2323,9 +3976,18 @@ class _MinikSayeShellState extends State<MinikSayeShell> {
 
   List<ParentStudentRecord> get parentStudents {
     final childCompletionTotal =
-        letters.length + valueLessons.length + duas.length + ezbers.length;
+        letters.length +
+        soundLessons.length +
+        letterFormLessons.length +
+        joiningLessons.length +
+        valueLessons.length +
+        duas.length +
+        ezbers.length;
     final childCompletionDone =
         completedChildLetters.length +
+        completedSoundLessonIds.length +
+        completedLetterFormLessonIds.length +
+        completedJoiningLessonIds.length +
         completedValueNames.length +
         completedDuaIds.length +
         completedEzberIds.length;
@@ -2334,8 +3996,22 @@ class _MinikSayeShellState extends State<MinikSayeShell> {
         : childCompletionDone / childCompletionTotal;
     final childCurrentFocus = switch (childScreen) {
       ChildScreen.home => 'Ana sayfada günlük görevlerini keşfediyor.',
+      ChildScreen.quranGarden =>
+        'Kur’an Bahçesi içinde yeni öğrenme adımlarını keşfediyor.',
       ChildScreen.letters =>
         'Harf Bahçesi içinde Kur’an harflerini tanıma çalışması yapıyor.',
+      ChildScreen.quranSounds =>
+        'Ses Bahçesi içinde harekeli sesleri adım adım keşfediyor.',
+      ChildScreen.quranLetterForms =>
+        'Harf Halleri Bahçesi içinde harflerin başta, ortada ve sonda görünüşünü keşfediyor.',
+      ChildScreen.quranJoining =>
+        'Birleştirme Bahçesi içinde harfleri yan yana getirip ilk okumaya hazırlanıyor.',
+      ChildScreen.quranWords =>
+        'Kelime Bahçesi içinde ilk kelime çalışmaları için hazırlık yapılıyor.',
+      ChildScreen.quranReading =>
+        'Okuma Bahçesi içinde kısa okuma alıştırmalarını bekliyor.',
+      ChildScreen.quranSurahs =>
+        'Sure Bahçesi içinde kısa sure çalışmalarına hazırlanıyor.',
       ChildScreen.virtues =>
         'Değerler bölümünde hikâye ve görevlerle güzel davranışları öğreniyor.',
       ChildScreen.duas =>
@@ -2559,16 +4235,88 @@ class _MinikSayeShellState extends State<MinikSayeShell> {
         return ChildHomeScreen(
           profile: profile,
           completedLetterCount: completedChildLetters.length,
+          completedSoundLessonCount: completedSoundLessonIds.length,
+          completedLetterFormLessonCount: completedLetterFormLessonIds.length,
+          completedJoiningLessonCount: completedJoiningLessonIds.length,
           completedValueCount: completedValueNames.length,
           completedPrayerCount:
               completedDuaIds.length + completedEzberIds.length,
           onNavigate: (screen) => setState(() => childScreen = screen),
           onParentAccess: openPinDialog,
         );
+      case ChildScreen.quranGarden:
+        return QuranGardenPage(
+          completedLetterCount: completedChildLetters.length,
+          totalLetterCount: letters.length,
+          completedSoundLessonCount: completedSoundLessonIds.length,
+          totalSoundLessonCount: soundLessons.length,
+          completedLetterFormLessonCount: completedLetterFormLessonIds.length,
+          totalLetterFormLessonCount: letterFormLessons.length,
+          completedJoiningLessonCount: completedJoiningLessonIds.length,
+          totalJoiningLessonCount: joiningLessons.length,
+          completedWordLessonCount: 0,
+          totalWordLessonCount: 0,
+          onOpenModule: (screen) => setState(() => childScreen = screen),
+        );
       case ChildScreen.letters:
         return LettersScreen(
           completedIndices: completedChildLetters,
           onLetterCompleted: recordCompletedLetter,
+        );
+      case ChildScreen.quranSounds:
+        return QuranSoundGardenPage(
+          completedLetterCount: completedChildLetters.length,
+          completedLessonIds: completedSoundLessonIds,
+          lessonProgressById: soundLessonProgressById,
+          onOpenLesson: (lesson) => openSoundLesson(context, lesson),
+        );
+      case ChildScreen.quranLetterForms:
+        return LetterFormsGardenPage(
+          completedLetterCount: completedChildLetters.length,
+          completedSoundLessonCount: completedSoundLessonIds.length,
+          completedLessonIds: completedLetterFormLessonIds,
+          lessonProgressById: letterFormLessonProgressById,
+          onOpenLesson: (lesson) => openLetterFormLesson(context, lesson),
+        );
+      case ChildScreen.quranJoining:
+        return JoiningGardenPage(
+          completedLetterCount: completedChildLetters.length,
+          completedSoundLessonCount: completedSoundLessonIds.length,
+          completedLetterFormLessonCount: completedLetterFormLessonIds.length,
+          completedLessonIds: completedJoiningLessonIds,
+          lessonProgressById: joiningLessonProgressById,
+          onOpenLesson: (lesson) => openJoiningLesson(context, lesson),
+        );
+      case ChildScreen.quranWords:
+        return const QuranGardenPlaceholderPage(
+          title: 'Kelime Bahçesi',
+          description:
+              'Kısa ve kolay kelimelerle ilk okuma adımını atacağımız alan hazırlanıyor.',
+          icon: Icons.short_text_rounded,
+          color: SayeColors.accent,
+          badge: 'Yakında',
+          helperText:
+              'Şimdilik harf, ses ve birleştirme adımlarımızı güçlendiriyoruz.',
+        );
+      case ChildScreen.quranReading:
+        return const QuranGardenPlaceholderPage(
+          title: 'Okuma Bahçesi',
+          description:
+              'Kısa okuma alıştırmalarıyla ritim kazanacağımız bölüm hazırlanıyor.',
+          icon: Icons.chrome_reader_mode_rounded,
+          color: SayeColors.primary,
+          badge: 'Yakında',
+          helperText: 'Hazır olduğunda küçük okuma adımları burada açılacak.',
+        );
+      case ChildScreen.quranSurahs:
+        return const QuranGardenPlaceholderPage(
+          title: 'Sure Bahçesi',
+          description:
+              'Kısa sureleri dinleyip tekrar edeceğimiz yumuşak bir öğrenme alanı hazırlanıyor.',
+          icon: Icons.auto_stories_rounded,
+          color: SayeColors.terracotta,
+          badge: 'Yakında',
+          helperText: 'Şimdilik Harf Bahçesi ile temelimizi güçlendiriyoruz.',
         );
       case ChildScreen.virtues:
         return ValuesScreen(
@@ -2599,7 +4347,7 @@ class EntryChoiceScreen extends StatelessWidget {
       (
         'child',
         'Uswa Çocuk',
-        'Harfler, değerler, dualar ve rozetlerle mevcut çocuk akışına devam et.',
+        'Kur’an Bahçesi, değerler, dualar ve rozetlerle mevcut çocuk akışına devam et.',
         Icons.auto_awesome_rounded,
         SayeColors.primary,
         'Aktif',
@@ -2786,9 +4534,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   final steps = const [
     _IntroStep(
-      title: 'Harf Bahçesi',
-      description: 'Zarif bir yolculukla alfabeyi ve kelimeleri keşfediyoruz.',
-      icon: Icons.menu_book_rounded,
+      title: 'Kur’an Bahçesi',
+      description:
+          'Zarif bir yolculukla harfleri, sesleri ve ilk okuma adımlarını keşfediyoruz.',
+      icon: Icons.auto_stories_rounded,
       color: SayeColors.primary,
     ),
     _IntroStep(
@@ -3222,11 +4971,11 @@ class _SideBar extends StatelessWidget {
                         onTap: () => shell.selectChildScreen(ChildScreen.home),
                       ),
                       _NavTile(
-                        label: 'Harfler',
-                        icon: Icons.menu_book_rounded,
-                        selected: shell.childScreen == ChildScreen.letters,
+                        label: 'Kur’an Bahçesi',
+                        icon: Icons.auto_stories_rounded,
+                        selected: isQuranGardenScreen(shell.childScreen),
                         onTap: () =>
-                            shell.selectChildScreen(ChildScreen.letters),
+                            shell.selectChildScreen(ChildScreen.quranGarden),
                       ),
                       _NavTile(
                         label: 'Değerler',
@@ -3516,7 +5265,7 @@ class _BottomNav extends StatelessWidget {
   Widget build(BuildContext context) {
     final items = [
       (ChildScreen.home, Icons.home_rounded, 'Ana Sayfa'),
-      (ChildScreen.letters, Icons.menu_book_rounded, 'Harfler'),
+      (ChildScreen.quranGarden, Icons.auto_stories_rounded, 'Kur’an'),
       (ChildScreen.virtues, Icons.favorite_rounded, 'Değerler'),
       (ChildScreen.duas, Icons.volunteer_activism_rounded, 'Dualarım'),
       (ChildScreen.badges, Icons.workspace_premium_rounded, 'Rozetler'),
@@ -3548,12 +5297,19 @@ class _BottomNav extends StatelessWidget {
                     children: [
                       Icon(
                         item.$2,
-                        color: selected == item.$1
+                        color:
+                            (item.$1 == ChildScreen.quranGarden
+                                ? isQuranGardenScreen(selected)
+                                : selected == item.$1)
                             ? SayeColors.accent
                             : SayeColors.muted.withValues(alpha: .55),
                       ),
                       Text(
-                        selected == item.$1 ? item.$3 : '',
+                        (item.$1 == ChildScreen.quranGarden
+                                ? isQuranGardenScreen(selected)
+                                : selected == item.$1)
+                            ? item.$3
+                            : '',
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           fontSize: 9,
@@ -3643,6 +5399,9 @@ class ChildHomeScreen extends StatelessWidget {
     super.key,
     required this.profile,
     required this.completedLetterCount,
+    required this.completedSoundLessonCount,
+    required this.completedLetterFormLessonCount,
+    required this.completedJoiningLessonCount,
     required this.completedValueCount,
     required this.completedPrayerCount,
     required this.onNavigate,
@@ -3651,6 +5410,9 @@ class ChildHomeScreen extends StatelessWidget {
 
   final ChildProfile profile;
   final int completedLetterCount;
+  final int completedSoundLessonCount;
+  final int completedLetterFormLessonCount;
+  final int completedJoiningLessonCount;
   final int completedValueCount;
   final int completedPrayerCount;
   final ValueChanged<ChildScreen> onNavigate;
@@ -3668,15 +5430,15 @@ class ChildHomeScreen extends StatelessWidget {
             final tablet = constraints.maxWidth >= 720;
             final cards = [
               ModuleCard(
-                title: 'Harf Bahçesi',
+                title: 'Kur’an Bahçesi',
                 subtitle:
-                    '$completedLetterCount/${letters.length} harf tamamlandi',
-                icon: Icons.menu_book_rounded,
+                    '$completedLetterCount/${letters.length} harf • $completedSoundLessonCount/${soundLessons.length} ses • $completedLetterFormLessonCount/${letterFormLessons.length} haller',
+                icon: Icons.auto_stories_rounded,
                 color: SayeColors.primary,
                 progress: letters.isEmpty
                     ? 0
                     : (completedLetterCount / letters.length) * 100,
-                onTap: () => onNavigate(ChildScreen.letters),
+                onTap: () => onNavigate(ChildScreen.quranGarden),
               ),
               ModuleCard(
                 title: 'Erdemli Yol',
@@ -4012,6 +5774,4647 @@ class ModuleCard extends StatelessWidget {
   }
 }
 
+class QuranGardenPage extends StatelessWidget {
+  const QuranGardenPage({
+    super.key,
+    required this.completedLetterCount,
+    required this.totalLetterCount,
+    required this.completedSoundLessonCount,
+    required this.totalSoundLessonCount,
+    required this.completedLetterFormLessonCount,
+    required this.totalLetterFormLessonCount,
+    required this.completedJoiningLessonCount,
+    required this.totalJoiningLessonCount,
+    required this.completedWordLessonCount,
+    required this.totalWordLessonCount,
+    required this.onOpenModule,
+  });
+
+  final int completedLetterCount;
+  final int totalLetterCount;
+  final int completedSoundLessonCount;
+  final int totalSoundLessonCount;
+  final int completedLetterFormLessonCount;
+  final int totalLetterFormLessonCount;
+  final int completedJoiningLessonCount;
+  final int totalJoiningLessonCount;
+  final int completedWordLessonCount;
+  final int totalWordLessonCount;
+  final ValueChanged<ChildScreen> onOpenModule;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const QuranGardenHeader(),
+        const SizedBox(height: 22),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final columns = constraints.maxWidth >= 880
+                ? 3
+                : constraints.maxWidth >= 560
+                ? 2
+                : 1;
+            return GridView.count(
+              crossAxisCount: columns,
+              crossAxisSpacing: 18,
+              mainAxisSpacing: 18,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              childAspectRatio: columns == 1 ? 1.65 : 1.1,
+              children: [
+                for (final module in quranGardenModules)
+                  QuranGardenModuleCard(
+                    module: module,
+                    completedLetterCount: completedLetterCount,
+                    totalLetterCount: totalLetterCount,
+                    completedSoundLessonCount: completedSoundLessonCount,
+                    totalSoundLessonCount: totalSoundLessonCount,
+                    completedLetterFormLessonCount:
+                        completedLetterFormLessonCount,
+                    totalLetterFormLessonCount: totalLetterFormLessonCount,
+                    completedJoiningLessonCount: completedJoiningLessonCount,
+                    totalJoiningLessonCount: totalJoiningLessonCount,
+                    completedWordLessonCount: completedWordLessonCount,
+                    totalWordLessonCount: totalWordLessonCount,
+                    onTap: () => onOpenModule(module.screen),
+                  ),
+              ],
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class QuranGardenHeader extends StatelessWidget {
+  const QuranGardenHeader({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SayeCard(
+      color: SayeColors.sand.withValues(alpha: .46),
+      borderColor: SayeColors.clay,
+      child: Row(
+        children: [
+          const CircleBadge(
+            icon: Icons.auto_stories_rounded,
+            color: SayeColors.primary,
+            size: 78,
+            square: true,
+            white: true,
+          ),
+          const SizedBox(width: 18),
+          const Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                PageTitle('Kur’an Bahçesi'),
+                SizedBox(height: 8),
+                Text(
+                  'Harfleri tanı, sesleri keşfet, birleştir ve okumaya hazırlan.',
+                  style: TextStyle(
+                    color: SayeColors.muted,
+                    fontWeight: FontWeight.w600,
+                    height: 1.45,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class QuranGardenModuleCard extends StatelessWidget {
+  const QuranGardenModuleCard({
+    super.key,
+    required this.module,
+    required this.completedLetterCount,
+    required this.totalLetterCount,
+    required this.completedSoundLessonCount,
+    required this.totalSoundLessonCount,
+    required this.completedLetterFormLessonCount,
+    required this.totalLetterFormLessonCount,
+    required this.completedJoiningLessonCount,
+    required this.totalJoiningLessonCount,
+    required this.completedWordLessonCount,
+    required this.totalWordLessonCount,
+    required this.onTap,
+  });
+
+  final QuranGardenModuleConfig module;
+  final int completedLetterCount;
+  final int totalLetterCount;
+  final int completedSoundLessonCount;
+  final int totalSoundLessonCount;
+  final int completedLetterFormLessonCount;
+  final int totalLetterFormLessonCount;
+  final int completedJoiningLessonCount;
+  final int totalJoiningLessonCount;
+  final int completedWordLessonCount;
+  final int totalWordLessonCount;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final soundGardenUnlocked =
+        bypassLearningLocks ||
+        completedLetterCount >= soundGardenUnlockThreshold;
+    final letterFormsGardenUnlocked =
+        bypassLearningLocks ||
+        (completedLetterCount >= letterFormsGardenLetterThreshold &&
+            completedSoundLessonCount >= letterFormsGardenSoundThreshold);
+    final joiningGardenUnlocked =
+        bypassLearningLocks ||
+        (completedLetterCount >= joiningGardenLetterThreshold &&
+            completedSoundLessonCount >= joiningGardenSoundThreshold &&
+            completedLetterFormLessonCount >= joiningGardenLetterFormThreshold);
+    final isLettersModule = module.screen == ChildScreen.letters;
+    final isSoundsModule = module.screen == ChildScreen.quranSounds;
+    final isLetterFormsModule = module.screen == ChildScreen.quranLetterForms;
+    final isJoiningModule = module.screen == ChildScreen.quranJoining;
+    final isActive =
+        isLettersModule ||
+        (isSoundsModule
+            ? soundGardenUnlocked
+            : isLetterFormsModule
+            ? letterFormsGardenUnlocked
+            : isJoiningModule
+            ? joiningGardenUnlocked
+            : module.status == QuranGardenModuleStatus.active);
+    final progressValue = isLettersModule
+        ? (totalLetterCount == 0
+              ? 0.0
+              : completedLetterCount / totalLetterCount)
+        : isSoundsModule
+        ? (totalSoundLessonCount == 0
+              ? 0.0
+              : completedSoundLessonCount / totalSoundLessonCount)
+        : isLetterFormsModule
+        ? (totalLetterFormLessonCount == 0
+              ? 0.0
+              : completedLetterFormLessonCount / totalLetterFormLessonCount)
+        : isJoiningModule
+        ? (totalJoiningLessonCount == 0
+              ? 0.0
+              : completedJoiningLessonCount / totalJoiningLessonCount)
+        : 0.0;
+    final progressLabel = isLettersModule
+        ? '$completedLetterCount/$totalLetterCount tamamlandı'
+        : isSoundsModule
+        ? '$completedSoundLessonCount/$totalSoundLessonCount ders tamamlandı'
+        : isLetterFormsModule
+        ? '$completedLetterFormLessonCount/$totalLetterFormLessonCount ders tamamlandı'
+        : isJoiningModule
+        ? '$completedJoiningLessonCount/$totalJoiningLessonCount ders tamamlandı'
+        : null;
+    final hint = isSoundsModule && !soundGardenUnlocked
+        ? 'Önce Harf Bahçesi’nde 2 harfi tamamlayalım.'
+        : isLetterFormsModule && !letterFormsGardenUnlocked
+        ? 'Önce birkaç harf ve sesi birlikte öğrenelim.'
+        : isJoiningModule && !joiningGardenUnlocked
+        ? 'Önce harflerin hallerini birlikte keşfedelim.'
+        : module.hint;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(28),
+      child: SayeCard(
+        color: isActive ? Colors.white : SayeColors.sand.withValues(alpha: .5),
+        borderColor: module.color.withValues(alpha: isActive ? .18 : .14),
+        child: Opacity(
+          opacity: isActive ? 1 : .92,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CircleBadge(
+                    icon: module.icon,
+                    color: module.color,
+                    size: 58,
+                    square: true,
+                    white: true,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Wrap(
+                      alignment: WrapAlignment.end,
+                      runSpacing: 8,
+                      spacing: 8,
+                      children: [
+                        MiniBadge(
+                          isActive ? 'Açık' : 'Yakında',
+                          color: isActive
+                              ? module.color
+                              : SayeColors.muted.withValues(alpha: .9),
+                          solid: isActive,
+                        ),
+                        if (hint != null && !isActive)
+                          MiniBadge(hint, color: SayeColors.accent),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 18),
+              Text(
+                module.title,
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                module.description,
+                style: const TextStyle(
+                  color: SayeColors.muted,
+                  fontWeight: FontWeight.w600,
+                  height: 1.42,
+                ),
+              ),
+              const Spacer(),
+              if ((isLettersModule ||
+                      isSoundsModule ||
+                      isLetterFormsModule ||
+                      isJoiningModule) &&
+                  isActive) ...[
+                SayeProgressBar(
+                  label: progressLabel!,
+                  value: progressValue.clamp(0, 1),
+                  color: module.color,
+                ),
+                const SizedBox(height: 12),
+              ] else ...[
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 12,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: .68),
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(
+                      color: SayeColors.clay.withValues(alpha: .8),
+                    ),
+                  ),
+                  child: Text(
+                    hint ?? 'Yakında burada olacak.',
+                    style: const TextStyle(
+                      color: SayeColors.muted,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+              ],
+              Row(
+                children: [
+                  Text(
+                    isActive ? 'Bahçeye Gir' : 'İncele',
+                    style: TextStyle(
+                      color: module.color,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Icon(Icons.arrow_forward_rounded, color: module.color),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class QuranGardenPlaceholderPage extends StatelessWidget {
+  const QuranGardenPlaceholderPage({
+    super.key,
+    required this.title,
+    required this.description,
+    required this.icon,
+    required this.color,
+    required this.badge,
+    required this.helperText,
+  });
+
+  final String title;
+  final String description;
+  final IconData icon;
+  final Color color;
+  final String badge;
+  final String helperText;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(child: PageTitle(title)),
+            MiniBadge(badge, color: color),
+          ],
+        ),
+        const SizedBox(height: 18),
+        SayeCard(
+          color: SayeColors.sand.withValues(alpha: .45),
+          borderColor: color.withValues(alpha: .18),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final compact = constraints.maxWidth < 620;
+              final iconCard = CircleBadge(
+                icon: icon,
+                color: color,
+                size: 102,
+                square: true,
+                white: true,
+              );
+              final details = Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    description,
+                    style: const TextStyle(
+                      color: SayeColors.muted,
+                      fontWeight: FontWeight.w600,
+                      height: 1.45,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: .78),
+                      borderRadius: BorderRadius.circular(22),
+                      border: Border.all(color: SayeColors.clay),
+                    ),
+                    child: Text(
+                      helperText,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: SayeColors.text,
+                        height: 1.42,
+                      ),
+                    ),
+                  ),
+                ],
+              );
+              if (compact) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [iconCard, const SizedBox(height: 18), details],
+                );
+              }
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  iconCard,
+                  const SizedBox(width: 24),
+                  Expanded(child: details),
+                ],
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+enum SoundLessonCardState { completed, inProgress, next, open, locked }
+
+class QuranSoundGardenPage extends StatelessWidget {
+  const QuranSoundGardenPage({
+    super.key,
+    required this.completedLetterCount,
+    required this.completedLessonIds,
+    required this.lessonProgressById,
+    required this.onOpenLesson,
+  });
+
+  final int completedLetterCount;
+  final Set<String> completedLessonIds;
+  final Map<String, int> lessonProgressById;
+  final ValueChanged<SoundLessonItem> onOpenLesson;
+
+  bool get _isUnlocked =>
+      bypassLearningLocks || completedLetterCount >= soundGardenUnlockThreshold;
+
+  SoundLessonCardState _cardStateFor(int index, SoundLessonItem lesson) {
+    if (completedLessonIds.contains(lesson.id)) {
+      return SoundLessonCardState.completed;
+    }
+    final progress = lessonProgressById[lesson.id] ?? 0;
+    if (progress > 0) return SoundLessonCardState.inProgress;
+    if (bypassLearningLocks) {
+      return index == completedLessonIds.length
+          ? SoundLessonCardState.next
+          : SoundLessonCardState.open;
+    }
+    if (!_isUnlocked) {
+      return index == 0
+          ? SoundLessonCardState.next
+          : SoundLessonCardState.locked;
+    }
+    if (index < soundGardenAlwaysOpenCount) {
+      return index == completedLessonIds.length
+          ? SoundLessonCardState.next
+          : SoundLessonCardState.open;
+    }
+    final previewLimit = (completedLessonIds.length + 2).clamp(
+      soundGardenAlwaysOpenCount,
+      soundLessons.length,
+    );
+    if (index == completedLessonIds.length) return SoundLessonCardState.next;
+    if (index < previewLimit) return SoundLessonCardState.open;
+    return SoundLessonCardState.locked;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final progress = soundLessons.isEmpty
+        ? 0.0
+        : completedLessonIds.length / soundLessons.length;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            const Expanded(child: PageTitle('Ses Bahçesi')),
+            MiniBadge('Açık', color: SayeColors.secondary),
+          ],
+        ),
+        const SizedBox(height: 8),
+        const Text(
+          'Üstün, esre ve ötre ile harflerin sesini keşfet.',
+          style: TextStyle(
+            color: SayeColors.muted,
+            fontWeight: FontWeight.w600,
+            height: 1.45,
+          ),
+        ),
+        const SizedBox(height: 18),
+        SayeCard(
+          color: SayeColors.sand.withValues(alpha: .45),
+          borderColor: SayeColors.clay,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SayeProgressBar(
+                label:
+                    '${completedLessonIds.length}/${soundLessons.length} harf sesi tamamlandı',
+                value: progress.clamp(0, 1),
+                color: SayeColors.secondary,
+              ),
+              const SizedBox(height: 12),
+              Text(
+                _isUnlocked
+                    ? 'Her derste tek bir harfe odaklanıyoruz. İlk dersler açık; diğerleri adım adım açılacak.'
+                    : 'Elif sesiyle sakin bir deneme yapabiliriz. Daha fazlası için Harf Bahçesi’nde birkaç harfi tamamlayalım.',
+                style: const TextStyle(
+                  color: SayeColors.muted,
+                  fontWeight: FontWeight.w700,
+                  height: 1.42,
+                ),
+              ),
+              if (!_isUnlocked && !bypassLearningLocks) ...[
+                const SizedBox(height: 12),
+                MiniBadge(
+                  '$completedLetterCount/$soundGardenUnlockThreshold harf tamamlandı',
+                  color: SayeColors.accent,
+                ),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: 22),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final columns = constraints.maxWidth >= 980
+                ? 3
+                : constraints.maxWidth >= 640
+                ? 2
+                : 1;
+            return GridView.builder(
+              itemCount: soundLessons.length,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: columns,
+                crossAxisSpacing: 18,
+                mainAxisSpacing: 18,
+                mainAxisExtent: columns == 1 ? 246 : 272,
+              ),
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemBuilder: (context, index) {
+                final lesson = soundLessons[index];
+                return SoundLessonCard(
+                  lesson: lesson,
+                  state: _cardStateFor(index, lesson),
+                  moduleUnlocked: _isUnlocked,
+                  stepProgress: lessonProgressById[lesson.id] ?? 0,
+                  onTap: () => onOpenLesson(lesson),
+                );
+              },
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class SoundLessonCard extends StatelessWidget {
+  const SoundLessonCard({
+    super.key,
+    required this.lesson,
+    required this.state,
+    required this.moduleUnlocked,
+    required this.stepProgress,
+    required this.onTap,
+  });
+
+  final SoundLessonItem lesson;
+  final SoundLessonCardState state;
+  final bool moduleUnlocked;
+  final int stepProgress;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = switch (state) {
+      SoundLessonCardState.completed ||
+      SoundLessonCardState.inProgress ||
+      SoundLessonCardState.next ||
+      SoundLessonCardState.open => true,
+      SoundLessonCardState.locked => false,
+    };
+    final badge = switch (state) {
+      SoundLessonCardState.completed => 'Tamamlandı',
+      SoundLessonCardState.inProgress => 'Devam Et',
+      SoundLessonCardState.next => 'Sıradaki',
+      SoundLessonCardState.open => 'Açık',
+      SoundLessonCardState.locked =>
+        moduleUnlocked ? 'Biraz Sonra' : 'Önce Harf Bahçesi',
+    };
+    final badgeColor = switch (state) {
+      SoundLessonCardState.completed => SayeColors.secondary,
+      SoundLessonCardState.inProgress => SayeColors.primary,
+      SoundLessonCardState.next => SayeColors.accent,
+      SoundLessonCardState.open => SayeColors.primary,
+      SoundLessonCardState.locked => SayeColors.muted,
+    };
+    final progressValue = completedLessonProgress(stepProgress, state);
+    final progressLabel = switch (state) {
+      SoundLessonCardState.completed =>
+        '$soundLessonStepCount/$soundLessonStepCount adım',
+      SoundLessonCardState.inProgress =>
+        '$stepProgress/$soundLessonStepCount adım',
+      SoundLessonCardState.next ||
+      SoundLessonCardState.open => '0/$soundLessonStepCount adım',
+      SoundLessonCardState.locked =>
+        moduleUnlocked
+            ? 'Önce sıradaki harfi keşfedelim.'
+            : 'Önce birkaç harfi tamamlayalım.',
+    };
+
+    return InkWell(
+      onTap: enabled ? onTap : null,
+      borderRadius: BorderRadius.circular(28),
+      child: SayeCard(
+        color: enabled ? Colors.white : SayeColors.sand.withValues(alpha: .52),
+        borderColor: enabled
+            ? SayeColors.secondary.withValues(alpha: .18)
+            : SayeColors.clay,
+        child: Opacity(
+          opacity: enabled ? 1 : .9,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CircleBadge(
+                    icon: Icons.graphic_eq_rounded,
+                    color: SayeColors.secondary,
+                    size: 56,
+                    square: true,
+                    white: true,
+                  ),
+                  const Spacer(),
+                  MiniBadge(
+                    badge,
+                    color: badgeColor,
+                    solid: state == SoundLessonCardState.next,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Text(
+                lesson.title,
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                lesson.listSubtitle,
+                style: const TextStyle(
+                  color: SayeColors.muted,
+                  fontWeight: FontWeight.w600,
+                  height: 1.4,
+                ),
+              ),
+              const Spacer(),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 12,
+                ),
+                decoration: BoxDecoration(
+                  color: SayeColors.sand.withValues(alpha: .38),
+                  borderRadius: BorderRadius.circular(22),
+                  border: Border.all(color: SayeColors.clay),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 58,
+                      height: 54,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(
+                          color: SayeColors.secondary.withValues(alpha: .16),
+                        ),
+                      ),
+                      child: Center(
+                        child: _ArabicGlyphBox(
+                          text: lesson.arabicGlyphBase,
+                          fontSize: 36,
+                          color: SayeColors.secondary,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        progressLabel,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: SayeColors.muted,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Spacer(),
+              if (enabled) ...[
+                SayeProgressBar(
+                  label: progressLabel,
+                  value: progressValue,
+                  color: SayeColors.secondary,
+                ),
+                const SizedBox(height: 12),
+              ] else ...[
+                Text(
+                  progressLabel,
+                  style: const TextStyle(
+                    color: SayeColors.muted,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 12),
+              ],
+              Row(
+                children: [
+                  Text(
+                    enabled
+                        ? state == SoundLessonCardState.inProgress
+                              ? 'Devam Et'
+                              : 'Derse Başla'
+                        : 'Kilitli',
+                    style: TextStyle(
+                      color: enabled ? SayeColors.secondary : SayeColors.muted,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Icon(
+                    enabled ? Icons.arrow_forward_rounded : Icons.lock_rounded,
+                    color: enabled ? SayeColors.secondary : SayeColors.muted,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+double completedLessonProgress(int stepProgress, SoundLessonCardState state) {
+  if (state == SoundLessonCardState.completed) return 1;
+  if (stepProgress <= 0) return 0;
+  return (stepProgress / soundLessonStepCount).clamp(0, 1).toDouble();
+}
+
+void showSoundLessonFlow(
+  BuildContext context,
+  SoundLessonItem lesson, {
+  required ValueChanged<String> onComplete,
+  required void Function(String lessonId, int step) onProgress,
+  SoundLessonItem? nextLesson,
+  ValueChanged<SoundLessonItem>? onOpenLesson,
+}) {
+  showDialog<void>(
+    context: context,
+    builder: (context) => _SoundLessonFlowDialog(
+      lesson: lesson,
+      onComplete: onComplete,
+      onProgress: onProgress,
+      nextLesson: nextLesson,
+      onOpenLesson: onOpenLesson,
+    ),
+  );
+}
+
+class _SoundLessonFlowDialog extends StatefulWidget {
+  const _SoundLessonFlowDialog({
+    required this.lesson,
+    required this.onComplete,
+    required this.onProgress,
+    this.nextLesson,
+    this.onOpenLesson,
+  });
+
+  final SoundLessonItem lesson;
+  final ValueChanged<String> onComplete;
+  final void Function(String lessonId, int step) onProgress;
+  final SoundLessonItem? nextLesson;
+  final ValueChanged<SoundLessonItem>? onOpenLesson;
+
+  @override
+  State<_SoundLessonFlowDialog> createState() => _SoundLessonFlowDialogState();
+}
+
+class _SoundLessonFlowDialogState extends State<_SoundLessonFlowDialog> {
+  int activeStep = 0;
+  late final AudioPlayer _audioPlayer;
+  bool _audioBusy = false;
+  bool _audioUsesFallback = false;
+  String? _activeAudioId;
+  bool _completedReported = false;
+  final Map<SoundMarkType, SoundMarkType?> _selectedAnswers =
+      <SoundMarkType, SoundMarkType?>{};
+  final Map<SoundMarkType, bool?> _quizResults = <SoundMarkType, bool?>{};
+
+  SoundLessonItem get lesson => widget.lesson;
+  LetterItem get letter => letters[lesson.letterIndex];
+  List<SoundLessonSoundItem> get soundItems => lesson.soundItems;
+
+  @override
+  void initState() {
+    super.initState();
+    _audioPlayer = AudioPlayer();
+    _audioPlayer.setReleaseMode(ReleaseMode.stop);
+    _audioPlayer.onPlayerComplete.listen((_) {
+      if (!mounted) return;
+      setState(() {
+        _audioBusy = false;
+        _audioUsesFallback = false;
+        _activeAudioId = null;
+      });
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _reportProgress();
+    });
+  }
+
+  @override
+  void dispose() {
+    unawaited(_audioPlayer.stop());
+    _audioPlayer.dispose();
+    super.dispose();
+  }
+
+  SoundMarkType? get _stepType => switch (activeStep) {
+    1 || 2 => SoundMarkType.ustun,
+    3 || 4 => SoundMarkType.esre,
+    5 || 6 => SoundMarkType.otre,
+    _ => null,
+  };
+
+  SoundLessonSoundItem? get _currentSoundItem {
+    final type = _stepType;
+    if (type == null) return null;
+    return soundItems.firstWhere((item) => item.type == type);
+  }
+
+  void _reportProgress() {
+    widget.onProgress(lesson.id, activeStep + 1);
+  }
+
+  void _markCompletedOnce() {
+    if (_completedReported) return;
+    _completedReported = true;
+    widget.onComplete(lesson.id);
+    widget.onProgress(lesson.id, soundLessonStepCount);
+  }
+
+  Future<void> _playAsset(
+    String assetPath,
+    String audioId, {
+    bool usesFallback = false,
+  }) async {
+    try {
+      setState(() {
+        _audioBusy = true;
+        _audioUsesFallback = usesFallback;
+        _activeAudioId = audioId;
+      });
+      await _audioPlayer.stop();
+      await _audioPlayer.play(AssetSource(assetPath));
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _audioBusy = false;
+        _audioUsesFallback = false;
+        _activeAudioId = null;
+      });
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Ses şu an çalınamadı.')));
+    }
+  }
+
+  Future<void> _playLetterAudio() async {
+    await _playAsset(
+      'audio/letters/btn_${letter.soundNumber}.mp3',
+      '${lesson.id}-letter',
+    );
+  }
+
+  Future<void> _playSoundItem(SoundLessonSoundItem item) async {
+    if (item.audioAsset != null) {
+      await _playAsset(item.audioAsset!, item.id);
+      return;
+    }
+    await _playAsset(
+      'audio/letters/btn_${letter.soundNumber}.mp3',
+      item.id,
+      usesFallback: true,
+    );
+  }
+
+  void _answerQuiz(SoundMarkType optionType) {
+    final currentItem = _currentSoundItem;
+    if (currentItem == null) return;
+    final correct = currentItem.type == optionType;
+    setState(() {
+      _selectedAnswers[currentItem.type] = optionType;
+      _quizResults[currentItem.type] = correct;
+    });
+  }
+
+  void next() {
+    if (activeStep >= soundLessonStepCount - 1) return;
+    if (activeStep == soundLessonStepCount - 2) {
+      _markCompletedOnce();
+    }
+    setState(() => activeStep++);
+    _reportProgress();
+  }
+
+  void back() {
+    if (activeStep == 0) return;
+    setState(() => activeStep--);
+    _reportProgress();
+  }
+
+  void _openNextLesson() {
+    final nextLesson = widget.nextLesson;
+    final onOpenLesson = widget.onOpenLesson;
+    Navigator.of(context).pop();
+    if (nextLesson == null || onOpenLesson == null) return;
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => onOpenLesson(nextLesson),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final showFooter = activeStep < soundLessonStepCount - 1;
+    return Dialog.fullscreen(
+      backgroundColor: SayeColors.background,
+      child: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(28),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  IconButton.filledTonal(
+                    onPressed: () => Navigator.of(context).pop(),
+                    icon: const Icon(Icons.close_rounded),
+                  ),
+                  const SizedBox(width: 18),
+                  Expanded(
+                    child: SayeProgressBar(
+                      label:
+                          '${activeStep + 1}. Adım: ${_soundStepTitle(activeStep, lesson)}',
+                      value: (activeStep + 1) / soundLessonStepCount,
+                      color: SayeColors.secondary,
+                    ),
+                  ),
+                  const SizedBox(width: 18),
+                  MiniBadge(
+                    '${activeStep + 1}/$soundLessonStepCount',
+                    color: SayeColors.accent,
+                  ),
+                ],
+              ),
+              Expanded(
+                child: Center(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.symmetric(vertical: 22),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 860),
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 220),
+                        child: _stepContent(),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              if (showFooter)
+                FlowFooter(
+                  backEnabled: activeStep > 0,
+                  onBack: back,
+                  nextLabel: activeStep == soundLessonStepCount - 2
+                      ? 'Tamamlama Ekranına Geç'
+                      : 'Sıradaki Adım',
+                  nextIcon: activeStep == soundLessonStepCount - 2
+                      ? Icons.check_rounded
+                      : Icons.arrow_forward_rounded,
+                  color: SayeColors.secondary,
+                  onNext: next,
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _stepContent() {
+    if (activeStep == 0) return _introStep();
+    if (activeStep == 7) return _comparisonStep();
+    if (activeStep == 8) return _completionStep();
+    if (activeStep == 1 || activeStep == 3 || activeStep == 5) {
+      return _listenStep(_currentSoundItem!);
+    }
+    return _quizStep(_currentSoundItem!);
+  }
+
+  Widget _introStep() {
+    return SoundLessonStepView(
+      key: const ValueKey('sound-intro-step'),
+      title: 'Bu harf: ${lesson.letterName}',
+      description: lesson.introText,
+      child: Column(
+        children: [
+          const SizedBox(height: 8),
+          SayeCard(
+            color: Colors.white,
+            borderColor: SayeColors.clay,
+            child: Column(
+              children: [
+                SizedBox(
+                  width: double.infinity,
+                  child: _ArabicGlyphBox(
+                    text: lesson.arabicGlyphBase,
+                    fontSize: 148,
+                    color: SayeColors.secondary,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  lesson.introNote,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: SayeColors.muted,
+                    fontWeight: FontWeight.w700,
+                    height: 1.42,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 18),
+          SayeButton(
+            label: _audioBusy && _activeAudioId == '${lesson.id}-letter'
+                ? 'Çalıyor'
+                : 'Harfi Dinle',
+            icon: _audioBusy && _activeAudioId == '${lesson.id}-letter'
+                ? Icons.volume_up_rounded
+                : Icons.play_arrow_rounded,
+            color: SayeColors.secondary,
+            large: true,
+            onTap: _playLetterAudio,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _listenStep(SoundLessonSoundItem item) {
+    final active = _audioBusy && _activeAudioId == item.id;
+    return SoundLessonStepView(
+      key: ValueKey('sound-listen-${item.type.name}'),
+      title: item.listenTitle,
+      description: item.listenDescription,
+      child: Column(
+        children: [
+          SayeCard(
+            color: Colors.white,
+            borderColor: SayeColors.clay,
+            child: Column(
+              children: [
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 22,
+                    vertical: 24,
+                  ),
+                  decoration: BoxDecoration(
+                    color: SayeColors.sand.withValues(alpha: .42),
+                    borderRadius: BorderRadius.circular(28),
+                    border: Border.all(color: SayeColors.clay),
+                  ),
+                  child: _ArabicGlyphBox(
+                    text: item.form,
+                    fontSize: 110,
+                    color: SayeColors.secondary,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  'Şimdi bu sesi dinleyelim.',
+                  style: const TextStyle(
+                    fontSize: 19,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Dinledikten sonra birlikte tekrar edelim.',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: SayeColors.muted,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                SayeButton(
+                  label: active ? 'Çalıyor' : 'Dinle',
+                  icon: active
+                      ? Icons.volume_up_rounded
+                      : Icons.play_arrow_rounded,
+                  color: SayeColors.secondary,
+                  large: true,
+                  onTap: () => _playSoundItem(item),
+                ),
+                if (_audioUsesFallback && active) ...[
+                  const SizedBox(height: 10),
+                  const MiniBadge(
+                    'Bu adımda önce harfin ana sesini hatırlıyoruz.',
+                    color: SayeColors.accent,
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _quizStep(SoundLessonSoundItem item) {
+    final selected = _selectedAnswers[item.type];
+    final result = _quizResults[item.type];
+    final active = _audioBusy && _activeAudioId == item.id;
+    return SoundLessonStepView(
+      key: ValueKey('sound-quiz-${item.type.name}'),
+      title: '${soundMarkAdjective(item.type)} mini oyun',
+      description: 'Dinlediğin ses hangisi?',
+      child: Column(
+        children: [
+          SayeCard(
+            color: SayeColors.sand.withValues(alpha: .38),
+            borderColor: SayeColors.clay,
+            child: Column(
+              children: [
+                SayeButton(
+                  label: active ? 'Çalıyor' : 'Bir Daha Dinleyelim',
+                  icon: active
+                      ? Icons.volume_up_rounded
+                      : Icons.play_arrow_rounded,
+                  color: SayeColors.secondary,
+                  onTap: () => _playSoundItem(item),
+                ),
+                if (item.audioAsset == null) ...[
+                  const SizedBox(height: 10),
+                  const Text(
+                    'Bu adımda harfin ana sesiyle hazırlanıyoruz, sonra doğru kartı seçiyoruz.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: SayeColors.muted,
+                      fontWeight: FontWeight.w700,
+                      height: 1.42,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          for (final option in soundItems)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: SoundOptionCard(
+                item: option,
+                selected: selected == option.type,
+                correct: result == true && option.type == item.type,
+                wrong: result == false && selected == option.type,
+                onTap: () => _answerQuiz(option.type),
+              ),
+            ),
+          if (result != null) ...[
+            const SizedBox(height: 6),
+            Text(
+              result ? item.correctFeedback : item.retryFeedback,
+              style: TextStyle(
+                color: result ? SayeColors.secondary : SayeColors.terracotta,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _comparisonStep() {
+    return SoundLessonStepView(
+      key: const ValueKey('sound-compare-step'),
+      title: 'Üç sesi birlikte görelim',
+      description: 'Üstün, esre ve ötreyi şimdi yan yana sakince inceleyelim.',
+      child: SoundComparisonCard(
+        items: soundItems,
+        activeAudioId: _activeAudioId,
+        audioBusy: _audioBusy,
+        onPlay: _playSoundItem,
+      ),
+    );
+  }
+
+  Widget _completionStep() {
+    return SoundLessonStepView(
+      key: const ValueKey('sound-complete-step'),
+      title: 'Harika',
+      description: lesson.completionText,
+      child: Column(
+        children: [
+          SayeCard(
+            color: SayeColors.secondary.withValues(alpha: .08),
+            borderColor: SayeColors.secondary.withValues(alpha: .18),
+            child: Row(
+              children: [
+                const CircleBadge(
+                  icon: Icons.workspace_premium_rounded,
+                  color: SayeColors.secondary,
+                  size: 56,
+                  white: true,
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        lesson.completionText,
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      const Text(
+                        'Ses Bahçesi’nde yeni bir adım tamamladın.',
+                        style: TextStyle(
+                          color: SayeColors.muted,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 18),
+          Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            alignment: WrapAlignment.center,
+            children: [
+              if (widget.nextLesson != null)
+                SayeButton(
+                  label: 'Sonraki Harfe Geç',
+                  icon: Icons.arrow_forward_rounded,
+                  color: SayeColors.secondary,
+                  large: true,
+                  onTap: _openNextLesson,
+                ),
+              SayeButton(
+                label: 'Ses Bahçesi’ne Dön',
+                icon: Icons.grid_view_rounded,
+                color: Colors.white,
+                textColor: SayeColors.text,
+                borderColor: SayeColors.clay,
+                large: true,
+                onTap: () => Navigator.of(context).pop(),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+String _soundStepTitle(int step, SoundLessonItem lesson) {
+  return switch (step) {
+    0 => 'Harfi Hatırla',
+    1 => 'Üstünlü Sesi Dinle',
+    2 => 'Üstünlü Mini Oyun',
+    3 => 'Esreli Sesi Dinle',
+    4 => 'Esreli Mini Oyun',
+    5 => 'Ötreli Sesi Dinle',
+    6 => 'Ötreli Mini Oyun',
+    7 => 'Üç Sesi Birlikte Gör',
+    8 => '${lesson.letterName} Tamamlandı',
+    _ => '',
+  };
+}
+
+class SoundLessonStepView extends StatelessWidget {
+  const SoundLessonStepView({
+    super.key,
+    required this.title,
+    required this.description,
+    required this.child,
+  });
+
+  final String title;
+  final String description;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        PageTitle(title, center: true),
+        const SizedBox(height: 10),
+        Text(
+          description,
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            color: SayeColors.muted,
+            fontWeight: FontWeight.w700,
+            height: 1.42,
+          ),
+        ),
+        const SizedBox(height: 22),
+        child,
+      ],
+    );
+  }
+}
+
+class SoundOptionCard extends StatelessWidget {
+  const SoundOptionCard({
+    super.key,
+    required this.item,
+    required this.selected,
+    required this.correct,
+    required this.wrong,
+    required this.onTap,
+  });
+
+  final SoundLessonSoundItem item;
+  final bool selected;
+  final bool correct;
+  final bool wrong;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final borderColor = correct
+        ? SayeColors.secondary
+        : wrong
+        ? SayeColors.terracotta
+        : selected
+        ? SayeColors.accent
+        : SayeColors.clay;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(24),
+      child: SayeCard(
+        color: correct
+            ? SayeColors.secondary.withValues(alpha: .08)
+            : wrong
+            ? SayeColors.terracotta.withValues(alpha: .08)
+            : Colors.white,
+        borderColor: borderColor,
+        child: Row(
+          children: [
+            Container(
+              width: 84,
+              height: 72,
+              decoration: BoxDecoration(
+                color: SayeColors.sand.withValues(alpha: .42),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: SayeColors.clay),
+              ),
+              child: Center(
+                child: _ArabicGlyphBox(text: item.form, fontSize: 44),
+              ),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Text(
+                item.label,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+            ),
+            if (correct)
+              const Icon(
+                Icons.check_circle_rounded,
+                color: SayeColors.secondary,
+              )
+            else if (wrong)
+              const Icon(Icons.refresh_rounded, color: SayeColors.terracotta),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class SoundComparisonCard extends StatelessWidget {
+  const SoundComparisonCard({
+    super.key,
+    required this.items,
+    required this.activeAudioId,
+    required this.audioBusy,
+    required this.onPlay,
+  });
+
+  final List<SoundLessonSoundItem> items;
+  final String? activeAudioId;
+  final bool audioBusy;
+  final ValueChanged<SoundLessonSoundItem> onPlay;
+
+  @override
+  Widget build(BuildContext context) {
+    return SayeCard(
+      color: Colors.white,
+      borderColor: SayeColors.clay,
+      child: Directionality(
+        textDirection: TextDirection.ltr,
+        child: Wrap(
+          spacing: 14,
+          runSpacing: 14,
+          alignment: WrapAlignment.center,
+          children: [
+            for (final item in items)
+              Container(
+                width: 220,
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: SayeColors.sand.withValues(alpha: .4),
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(color: SayeColors.clay),
+                ),
+                child: Column(
+                  children: [
+                    MiniBadge(
+                      item.label,
+                      color: SayeColors.secondary,
+                      solid: true,
+                    ),
+                    const SizedBox(height: 12),
+                    _ArabicGlyphBox(
+                      text: item.form,
+                      fontSize: 72,
+                      color: SayeColors.secondary,
+                    ),
+                    const SizedBox(height: 12),
+                    SayeButton(
+                      label: audioBusy && activeAudioId == item.id
+                          ? 'Çalıyor'
+                          : 'Dinle',
+                      icon: audioBusy && activeAudioId == item.id
+                          ? Icons.volume_up_rounded
+                          : Icons.play_arrow_rounded,
+                      color: Colors.white,
+                      textColor: SayeColors.text,
+                      borderColor: SayeColors.clay,
+                      onTap: () => onPlay(item),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class WordGardenPage extends StatelessWidget {
+  const WordGardenPage({
+    super.key,
+    required this.completedLetterCount,
+    required this.completedSoundLessonCount,
+    required this.completedLetterFormLessonCount,
+    required this.completedJoiningLessonCount,
+    required this.completedLessonIds,
+    required this.lessonProgressById,
+    required this.onOpenLesson,
+  });
+
+  final int completedLetterCount;
+  final int completedSoundLessonCount;
+  final int completedLetterFormLessonCount;
+  final int completedJoiningLessonCount;
+  final Set<String> completedLessonIds;
+  final Map<String, int> lessonProgressById;
+  final ValueChanged<WordLessonItem> onOpenLesson;
+
+  bool get _isUnlocked =>
+      bypassLearningLocks ||
+      (completedLetterCount >= wordGardenLetterThreshold &&
+          completedSoundLessonCount >= wordGardenSoundThreshold &&
+          completedLetterFormLessonCount >= wordGardenLetterFormsThreshold &&
+          completedJoiningLessonCount >= wordGardenJoiningThreshold);
+
+  WordLessonCardState _cardStateFor(int index, WordLessonItem lesson) {
+    if (completedLessonIds.contains(lesson.id)) {
+      return WordLessonCardState.completed;
+    }
+    final progress = lessonProgressById[lesson.id] ?? 0;
+    if (progress > 0) return WordLessonCardState.inProgress;
+    if (bypassLearningLocks) {
+      return index == completedLessonIds.length
+          ? WordLessonCardState.next
+          : WordLessonCardState.open;
+    }
+    if (!_isUnlocked) {
+      return index < 2 ? WordLessonCardState.open : WordLessonCardState.locked;
+    }
+    if (index < wordGardenAlwaysOpenCount) {
+      return index == completedLessonIds.length
+          ? WordLessonCardState.next
+          : WordLessonCardState.open;
+    }
+    final previewLimit = (completedLessonIds.length + 2).clamp(
+      wordGardenAlwaysOpenCount,
+      wordLessons.length,
+    );
+    if (index == completedLessonIds.length) return WordLessonCardState.next;
+    if (index < previewLimit) return WordLessonCardState.open;
+    return WordLessonCardState.locked;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final progress = wordLessons.isEmpty
+        ? 0.0
+        : completedLessonIds.length / wordLessons.length;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            const Expanded(child: PageTitle('Kelime Bahçesi')),
+            MiniBadge(
+              _isUnlocked ? 'Açık' : 'Hazırlık',
+              color: SayeColors.accent,
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        const Text(
+          'Kısa ve kolay kelimelerle ilk okuma adımını at.',
+          style: TextStyle(
+            color: SayeColors.muted,
+            fontWeight: FontWeight.w600,
+            height: 1.45,
+          ),
+        ),
+        const SizedBox(height: 18),
+        SayeCard(
+          color: SayeColors.sand.withValues(alpha: .45),
+          borderColor: SayeColors.clay,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SayeProgressBar(
+                label:
+                    '${completedLessonIds.length}/${wordLessons.length} kelime dersi tamamlandı',
+                value: progress.clamp(0, 1),
+                color: SayeColors.accent,
+              ),
+              const SizedBox(height: 12),
+              Text(
+                _isUnlocked
+                    ? 'Bu bahçede küçük kelimeleri görecek, dinleyecek ve doğru sırayı birlikte bulacağız.'
+                    : 'Hazır olduğunda ilk kelimeler seni bekliyor. Önce birkaç küçük birleştirme alıştırması yapalım.',
+                style: const TextStyle(
+                  color: SayeColors.muted,
+                  fontWeight: FontWeight.w700,
+                  height: 1.42,
+                ),
+              ),
+              if (!_isUnlocked && !bypassLearningLocks) ...[
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: [
+                    MiniBadge(
+                      '$completedLetterCount/$wordGardenLetterThreshold harf tamamlandı',
+                      color: SayeColors.primary,
+                    ),
+                    MiniBadge(
+                      '$completedSoundLessonCount/$wordGardenSoundThreshold ses dersi tamamlandı',
+                      color: SayeColors.secondary,
+                    ),
+                    MiniBadge(
+                      '$completedLetterFormLessonCount/$wordGardenLetterFormsThreshold harf hali dersi tamamlandı',
+                      color: SayeColors.accent,
+                    ),
+                    MiniBadge(
+                      '$completedJoiningLessonCount/$wordGardenJoiningThreshold birleştirme dersi tamamlandı',
+                      color: SayeColors.terracotta,
+                    ),
+                  ],
+                ),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: 22),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final columns = constraints.maxWidth >= 980
+                ? 3
+                : constraints.maxWidth >= 640
+                ? 2
+                : 1;
+            return GridView.builder(
+              itemCount: wordLessons.length,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: columns,
+                crossAxisSpacing: 18,
+                mainAxisSpacing: 18,
+                mainAxisExtent: columns == 1 ? 252 : 276,
+              ),
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemBuilder: (context, index) {
+                final lesson = wordLessons[index];
+                return WordLessonCard(
+                  lesson: lesson,
+                  state: _cardStateFor(index, lesson),
+                  stepProgress: lessonProgressById[lesson.id] ?? 0,
+                  onTap: () => onOpenLesson(lesson),
+                );
+              },
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class WordLessonCard extends StatelessWidget {
+  const WordLessonCard({
+    super.key,
+    required this.lesson,
+    required this.state,
+    required this.stepProgress,
+    required this.onTap,
+  });
+
+  final WordLessonItem lesson;
+  final WordLessonCardState state;
+  final int stepProgress;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = switch (state) {
+      WordLessonCardState.completed ||
+      WordLessonCardState.inProgress ||
+      WordLessonCardState.next ||
+      WordLessonCardState.open => true,
+      WordLessonCardState.locked => false,
+    };
+    final badge = switch (state) {
+      WordLessonCardState.completed => 'Tamamlandı',
+      WordLessonCardState.inProgress => 'Devam Et',
+      WordLessonCardState.next => 'Sıradaki',
+      WordLessonCardState.open => 'Açık',
+      WordLessonCardState.locked => 'Biraz Sonra',
+    };
+    final badgeColor = switch (state) {
+      WordLessonCardState.completed => SayeColors.accent,
+      WordLessonCardState.inProgress => SayeColors.primary,
+      WordLessonCardState.next => SayeColors.accent,
+      WordLessonCardState.open => SayeColors.primary,
+      WordLessonCardState.locked => SayeColors.muted,
+    };
+    final progressValue = completedWordLessonProgress(stepProgress, state);
+    final progressLabel = switch (state) {
+      WordLessonCardState.completed =>
+        '$wordLessonStepCount/$wordLessonStepCount adım',
+      WordLessonCardState.inProgress =>
+        '$stepProgress/$wordLessonStepCount adım',
+      WordLessonCardState.next ||
+      WordLessonCardState.open => '0/$wordLessonStepCount adım',
+      WordLessonCardState.locked => 'Bu ders biraz sonra açılacak.',
+    };
+
+    return InkWell(
+      onTap: enabled ? onTap : null,
+      borderRadius: BorderRadius.circular(28),
+      child: SayeCard(
+        color: enabled ? Colors.white : SayeColors.sand.withValues(alpha: .52),
+        borderColor: enabled
+            ? SayeColors.accent.withValues(alpha: .18)
+            : SayeColors.clay,
+        child: Opacity(
+          opacity: enabled ? 1 : .9,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CircleBadge(
+                    icon: lesson.icon,
+                    color: SayeColors.accent,
+                    size: 56,
+                    square: true,
+                    white: true,
+                  ),
+                  const Spacer(),
+                  MiniBadge(
+                    badge,
+                    color: badgeColor,
+                    solid: state == WordLessonCardState.next,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Text(
+                lesson.title,
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                lesson.description,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: SayeColors.muted,
+                  fontWeight: FontWeight.w600,
+                  height: 1.4,
+                ),
+              ),
+              const Spacer(),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: SayeColors.sand.withValues(alpha: .38),
+                  borderRadius: BorderRadius.circular(22),
+                  border: Border.all(color: SayeColors.clay),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      lesson.meaningLabelTr,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 10,
+                        color: SayeColors.muted,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: .6,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    _ArabicGlyphBox(
+                      text: lesson.arabicWord,
+                      fontSize: 42,
+                      color: SayeColors.accent,
+                    ),
+                  ],
+                ),
+              ),
+              const Spacer(),
+              if (enabled) ...[
+                SayeProgressBar(
+                  label: progressLabel,
+                  value: progressValue,
+                  color: SayeColors.accent,
+                ),
+                const SizedBox(height: 12),
+              ] else ...[
+                Text(
+                  progressLabel,
+                  style: const TextStyle(
+                    color: SayeColors.muted,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 12),
+              ],
+              Row(
+                children: [
+                  Text(
+                    enabled
+                        ? state == WordLessonCardState.inProgress
+                              ? 'Devam Et'
+                              : 'Derse Başla'
+                        : 'Biraz Sonra',
+                    style: TextStyle(
+                      color: enabled ? SayeColors.accent : SayeColors.muted,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Icon(
+                    enabled ? Icons.arrow_forward_rounded : Icons.lock_rounded,
+                    color: enabled ? SayeColors.accent : SayeColors.muted,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+double completedWordLessonProgress(
+  int stepProgress,
+  WordLessonCardState state,
+) {
+  if (state == WordLessonCardState.completed) return 1;
+  if (stepProgress <= 0) return 0;
+  return (stepProgress / wordLessonStepCount).clamp(0, 1).toDouble();
+}
+
+void showWordLessonFlow(
+  BuildContext context,
+  WordLessonItem lesson, {
+  required ValueChanged<String> onComplete,
+  required void Function(String lessonId, int step) onProgress,
+  WordLessonItem? nextLesson,
+  ValueChanged<WordLessonItem>? onOpenLesson,
+}) {
+  showDialog<void>(
+    context: context,
+    builder: (context) => _WordLessonFlowDialog(
+      lesson: lesson,
+      onComplete: onComplete,
+      onProgress: onProgress,
+      nextLesson: nextLesson,
+      onOpenLesson: onOpenLesson,
+    ),
+  );
+}
+
+class _WordLessonFlowDialog extends StatefulWidget {
+  const _WordLessonFlowDialog({
+    required this.lesson,
+    required this.onComplete,
+    required this.onProgress,
+    this.nextLesson,
+    this.onOpenLesson,
+  });
+
+  final WordLessonItem lesson;
+  final ValueChanged<String> onComplete;
+  final void Function(String lessonId, int step) onProgress;
+  final WordLessonItem? nextLesson;
+  final ValueChanged<WordLessonItem>? onOpenLesson;
+
+  @override
+  State<_WordLessonFlowDialog> createState() => _WordLessonFlowDialogState();
+}
+
+class _WordLessonFlowDialogState extends State<_WordLessonFlowDialog> {
+  int activeStep = 0;
+  late final AudioPlayer _audioPlayer;
+  bool _audioBusy = false;
+  bool _completedReported = false;
+  String? _activeAudioId;
+  int _playSession = 0;
+  int? _selectedQuizIndex;
+  bool? _quizSuccess;
+  final List<int> _selectedOrderIndices = <int>[];
+  bool? _orderSuccess;
+
+  WordLessonItem get lesson => widget.lesson;
+
+  @override
+  void initState() {
+    super.initState();
+    _audioPlayer = AudioPlayer();
+    _audioPlayer.setReleaseMode(ReleaseMode.stop);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _reportProgress();
+    });
+  }
+
+  @override
+  void dispose() {
+    _playSession++;
+    unawaited(_audioPlayer.stop());
+    _audioPlayer.dispose();
+    super.dispose();
+  }
+
+  void _reportProgress() {
+    widget.onProgress(lesson.id, activeStep + 1);
+  }
+
+  void _markCompletedOnce() {
+    if (_completedReported) return;
+    _completedReported = true;
+    widget.onComplete(lesson.id);
+    widget.onProgress(lesson.id, wordLessonStepCount);
+  }
+
+  Future<void> _playWord(String audioId) async {
+    final session = ++_playSession;
+    try {
+      setState(() {
+        _audioBusy = true;
+        _activeAudioId = audioId;
+      });
+      await _audioPlayer.stop();
+      for (final unit in lesson.audioUnits) {
+        if (!mounted || session != _playSession) return;
+        final completer = Completer<void>();
+        late final StreamSubscription<void> sub;
+        sub = _audioPlayer.onPlayerComplete.listen((_) {
+          if (!completer.isCompleted) completer.complete();
+        });
+        await _audioPlayer.play(AssetSource(joiningAudioAsset(unit)));
+        await completer.future.timeout(
+          const Duration(seconds: 5),
+          onTimeout: () {},
+        );
+        await sub.cancel();
+        await Future<void>.delayed(const Duration(milliseconds: 180));
+      }
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Ses şu an çalınamadı.')));
+    } finally {
+      if (mounted && session == _playSession) {
+        setState(() {
+          _audioBusy = false;
+          _activeAudioId = null;
+        });
+      }
+    }
+  }
+
+  void _answerQuiz(int index) {
+    setState(() {
+      _selectedQuizIndex = index;
+      _quizSuccess = index == lesson.correctOptionIndex;
+    });
+  }
+
+  void _toggleOrderChoice(int index) {
+    if (_selectedOrderIndices.contains(index)) return;
+    setState(() {
+      _selectedOrderIndices.add(index);
+      if (_selectedOrderIndices.length == lesson.orderParts.length) {
+        final built = [
+          for (final selectedIndex in _selectedOrderIndices)
+            lesson.shuffledOrderParts[selectedIndex],
+        ];
+        _orderSuccess = _sameStringOrder(built, lesson.orderParts);
+      }
+    });
+  }
+
+  void _resetOrder() {
+    setState(() {
+      _selectedOrderIndices.clear();
+      _orderSuccess = null;
+    });
+  }
+
+  void next() {
+    if (activeStep >= wordLessonStepCount - 1) return;
+    if (activeStep == wordLessonStepCount - 2) {
+      _markCompletedOnce();
+    }
+    setState(() => activeStep++);
+    _reportProgress();
+  }
+
+  void back() {
+    if (activeStep == 0) return;
+    setState(() => activeStep--);
+    _reportProgress();
+  }
+
+  void _openNextLesson() {
+    final nextLesson = widget.nextLesson;
+    final onOpenLesson = widget.onOpenLesson;
+    Navigator.of(context).pop();
+    if (nextLesson == null || onOpenLesson == null) return;
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => onOpenLesson(nextLesson),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final showFooter = activeStep < wordLessonStepCount - 1;
+    return Dialog.fullscreen(
+      backgroundColor: SayeColors.background,
+      child: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(28),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  IconButton.filledTonal(
+                    onPressed: () => Navigator.of(context).pop(),
+                    icon: const Icon(Icons.close_rounded),
+                  ),
+                  const SizedBox(width: 18),
+                  Expanded(
+                    child: SayeProgressBar(
+                      label:
+                          '${activeStep + 1}. Adım: ${_wordStepTitle(activeStep, lesson)}',
+                      value: (activeStep + 1) / wordLessonStepCount,
+                      color: SayeColors.accent,
+                    ),
+                  ),
+                  const SizedBox(width: 18),
+                  MiniBadge(
+                    '${activeStep + 1}/$wordLessonStepCount',
+                    color: SayeColors.accent,
+                  ),
+                ],
+              ),
+              Expanded(
+                child: Center(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.symmetric(vertical: 22),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 860),
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 220),
+                        child: _stepContent(),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              if (showFooter)
+                FlowFooter(
+                  backEnabled: activeStep > 0,
+                  onBack: back,
+                  nextLabel: activeStep == wordLessonStepCount - 2
+                      ? 'Tamamlama Ekranına Geç'
+                      : 'Sıradaki Adım',
+                  nextIcon: activeStep == wordLessonStepCount - 2
+                      ? Icons.check_rounded
+                      : Icons.arrow_forward_rounded,
+                  color: SayeColors.accent,
+                  onNext: next,
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _stepContent() {
+    return switch (activeStep) {
+      0 => _introStep(),
+      1 => _seeWordStep(),
+      2 => _listenStep(),
+      3 => _imageStep(),
+      4 => _quizStep(),
+      5 => _orderStep(),
+      6 => _completionStep(),
+      _ => const SizedBox.shrink(),
+    };
+  }
+
+  Widget _introStep() {
+    return SoundLessonStepView(
+      key: const ValueKey('word-intro-step'),
+      title: 'Bugün Ne Okuyacağız?',
+      description: lesson.introText,
+      child: SayeCard(
+        color: Colors.white,
+        borderColor: SayeColors.clay,
+        child: Column(
+          children: [
+            MiniBadge(
+              lesson.meaningLabelTr,
+              color: SayeColors.accent,
+              solid: true,
+            ),
+            const SizedBox(height: 16),
+            _ArabicGlyphBox(
+              text: lesson.arabicWord,
+              fontSize: 102,
+              color: SayeColors.accent,
+            ),
+            const SizedBox(height: 12),
+            Text(
+              lesson.description,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: SayeColors.muted,
+                fontWeight: FontWeight.w700,
+                height: 1.42,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _seeWordStep() {
+    return SoundLessonStepView(
+      key: const ValueKey('word-see-step'),
+      title: 'Kelimeyi Gör',
+      description: 'Bu küçük kelimeye birlikte bakalım.',
+      child: SayeCard(
+        color: Colors.white,
+        borderColor: SayeColors.clay,
+        child: Column(
+          children: [
+            MiniBadge(lesson.meaningLabelTr, color: SayeColors.primary),
+            const SizedBox(height: 18),
+            _ArabicGlyphBox(
+              text: lesson.arabicWord,
+              fontSize: 112,
+              color: SayeColors.text,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _listenStep() {
+    final active = _audioBusy && _activeAudioId == '${lesson.id}-listen';
+    return SoundLessonStepView(
+      key: const ValueKey('word-listen-step'),
+      title: 'Dinle',
+      description: 'Şimdi bu kelimeyi dinleyelim.',
+      child: Column(
+        children: [
+          SayeCard(
+            color: Colors.white,
+            borderColor: SayeColors.clay,
+            child: _ArabicGlyphBox(
+              text: lesson.arabicWord,
+              fontSize: 112,
+              color: SayeColors.accent,
+            ),
+          ),
+          const SizedBox(height: 18),
+          SayeButton(
+            label: active ? 'Çalıyor' : 'Dinle',
+            icon: active ? Icons.volume_up_rounded : Icons.play_arrow_rounded,
+            color: SayeColors.accent,
+            large: true,
+            onTap: () => _playWord('${lesson.id}-listen'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _imageStep() {
+    return SoundLessonStepView(
+      key: const ValueKey('word-image-step'),
+      title: 'Görseli Keşfet',
+      description: lesson.imagePrompt,
+      child: _WordImageCard(lesson: lesson),
+    );
+  }
+
+  Widget _quizStep() {
+    return SoundLessonStepView(
+      key: const ValueKey('word-quiz-step'),
+      title: 'Mini Oyun',
+      description: lesson.quizPrompt,
+      child: Column(
+        children: [
+          for (final entry in lesson.quizOptions.asMap().entries)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: WordOptionCard(
+                option: entry.value,
+                selected: _selectedQuizIndex == entry.key,
+                correct:
+                    _quizSuccess == true &&
+                    entry.key == lesson.correctOptionIndex,
+                wrong: _quizSuccess == false && _selectedQuizIndex == entry.key,
+                onTap: () => _answerQuiz(entry.key),
+              ),
+            ),
+          if (_quizSuccess != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              _quizSuccess!
+                  ? 'Harika, doğru kelimeyi buldun.'
+                  : 'Bir daha dinleyelim.',
+              style: TextStyle(
+                color: _quizSuccess!
+                    ? SayeColors.accent
+                    : SayeColors.terracotta,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _orderStep() {
+    final selectedParts = [
+      for (final index in _selectedOrderIndices)
+        lesson.shuffledOrderParts[index],
+    ];
+    return SoundLessonStepView(
+      key: const ValueKey('word-order-step'),
+      title: 'Harfleri Sıraya Koy',
+      description: lesson.orderPrompt,
+      child: Column(
+        children: [
+          SayeCard(
+            color: Colors.white,
+            borderColor: SayeColors.clay,
+            child: Column(
+              children: [
+                _WordOrderStrip(
+                  parts: selectedParts,
+                  expectedCount: lesson.orderParts.length,
+                ),
+                const SizedBox(height: 16),
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    for (final entry
+                        in lesson.shuffledOrderParts.asMap().entries)
+                      _WordOrderChip(
+                        label: entry.value,
+                        selected: _selectedOrderIndices.contains(entry.key),
+                        onTap: () => _toggleOrderChoice(entry.key),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    SayeButton(
+                      label: 'Sıfırla',
+                      icon: Icons.refresh_rounded,
+                      color: Colors.white,
+                      textColor: SayeColors.text,
+                      borderColor: SayeColors.clay,
+                      onTap: _resetOrder,
+                    ),
+                    if (_orderSuccess != null)
+                      MiniBadge(
+                        _orderSuccess!
+                            ? 'Doğru sırayı buldun.'
+                            : 'Şimdi birlikte bakalım.',
+                        color: _orderSuccess!
+                            ? SayeColors.accent
+                            : SayeColors.terracotta,
+                        solid: _orderSuccess!,
+                      ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          SayeButton(
+            label: 'Bir Kez Daha Dinle',
+            icon: Icons.replay_rounded,
+            color: SayeColors.accent.withValues(alpha: .12),
+            textColor: SayeColors.accent,
+            borderColor: SayeColors.accent.withValues(alpha: .18),
+            onTap: () => _playWord('${lesson.id}-repeat'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _completionStep() {
+    return SoundLessonStepView(
+      key: const ValueKey('word-complete-step'),
+      title: 'Harika',
+      description: lesson.completionText,
+      child: Column(
+        children: [
+          SayeCard(
+            color: SayeColors.accent.withValues(alpha: .08),
+            borderColor: SayeColors.accent.withValues(alpha: .18),
+            child: Row(
+              children: [
+                const CircleBadge(
+                  icon: Icons.workspace_premium_rounded,
+                  color: SayeColors.accent,
+                  size: 56,
+                  white: true,
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        lesson.completionText,
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        lesson.repeatPrompt,
+                        style: const TextStyle(
+                          color: SayeColors.muted,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 18),
+          Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            alignment: WrapAlignment.center,
+            children: [
+              if (widget.nextLesson != null)
+                SayeButton(
+                  label: 'Sonraki Kelime',
+                  icon: Icons.arrow_forward_rounded,
+                  color: SayeColors.accent,
+                  large: true,
+                  onTap: _openNextLesson,
+                ),
+              SayeButton(
+                label: 'Bahçeye Dön',
+                icon: Icons.grid_view_rounded,
+                color: Colors.white,
+                textColor: SayeColors.text,
+                borderColor: SayeColors.clay,
+                large: true,
+                onTap: () => Navigator.of(context).pop(),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+bool _sameStringOrder(List<String> left, List<String> right) {
+  if (left.length != right.length) return false;
+  for (var i = 0; i < left.length; i++) {
+    if (left[i] != right[i]) return false;
+  }
+  return true;
+}
+
+String _wordStepTitle(int step, WordLessonItem lesson) {
+  return switch (step) {
+    0 => 'Bugün Ne Okuyacağız?',
+    1 => 'Kelimeyi Gör',
+    2 => 'Dinle',
+    3 => 'Görseli Keşfet',
+    4 => 'Mini Oyun',
+    5 => 'Harfleri Sıraya Koy',
+    6 => '${lesson.meaningLabelTr} Tamamlandı',
+    _ => '',
+  };
+}
+
+class _WordImageCard extends StatelessWidget {
+  const _WordImageCard({required this.lesson});
+
+  final WordLessonItem lesson;
+
+  @override
+  Widget build(BuildContext context) {
+    return SayeCard(
+      color: Colors.white,
+      borderColor: SayeColors.clay,
+      child: Row(
+        children: [
+          CircleBadge(
+            icon: lesson.icon,
+            color: SayeColors.accent,
+            size: 74,
+            square: true,
+            white: true,
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                MiniBadge(lesson.meaningLabelTr, color: SayeColors.accent),
+                const SizedBox(height: 10),
+                _ArabicGlyphBox(
+                  text: lesson.arabicWord,
+                  fontSize: 68,
+                  color: SayeColors.text,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class WordOptionCard extends StatelessWidget {
+  const WordOptionCard({
+    super.key,
+    required this.option,
+    required this.selected,
+    required this.correct,
+    required this.wrong,
+    required this.onTap,
+  });
+
+  final String option;
+  final bool selected;
+  final bool correct;
+  final bool wrong;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final borderColor = correct
+        ? SayeColors.accent
+        : wrong
+        ? SayeColors.terracotta
+        : selected
+        ? SayeColors.primary
+        : SayeColors.clay;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(24),
+      child: SayeCard(
+        color: correct
+            ? SayeColors.accent.withValues(alpha: .08)
+            : wrong
+            ? SayeColors.terracotta.withValues(alpha: .08)
+            : Colors.white,
+        borderColor: borderColor,
+        child: Row(
+          children: [
+            Expanded(
+              child: _ArabicGlyphBox(
+                text: option,
+                fontSize: 54,
+                color: SayeColors.accent,
+              ),
+            ),
+            if (correct)
+              const Icon(Icons.check_circle_rounded, color: SayeColors.accent)
+            else if (wrong)
+              const Icon(Icons.refresh_rounded, color: SayeColors.terracotta),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _WordOrderChip extends StatelessWidget {
+  const _WordOrderChip({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: selected ? null : onTap,
+      borderRadius: BorderRadius.circular(20),
+      child: Container(
+        width: 68,
+        height: 68,
+        decoration: BoxDecoration(
+          color: selected
+              ? SayeColors.clay.withValues(alpha: .7)
+              : Colors.white,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: selected
+                ? SayeColors.clay
+                : SayeColors.accent.withValues(alpha: .22),
+          ),
+        ),
+        child: Center(
+          child: _ArabicGlyphBox(
+            text: label,
+            fontSize: 40,
+            color: selected ? SayeColors.muted : SayeColors.accent,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _WordOrderStrip extends StatelessWidget {
+  const _WordOrderStrip({required this.parts, required this.expectedCount});
+
+  final List<String> parts;
+  final int expectedCount;
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: 10,
+      runSpacing: 10,
+      alignment: WrapAlignment.center,
+      children: [
+        for (var i = 0; i < expectedCount; i++)
+          Container(
+            width: 70,
+            height: 70,
+            decoration: BoxDecoration(
+              color: i < parts.length ? Colors.white : SayeColors.sand,
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: SayeColors.clay),
+            ),
+            child: i < parts.length
+                ? Center(
+                    child: _ArabicGlyphBox(
+                      text: parts[i],
+                      fontSize: 42,
+                      color: SayeColors.accent,
+                    ),
+                  )
+                : const Icon(Icons.more_horiz_rounded, color: SayeColors.muted),
+          ),
+      ],
+    );
+  }
+}
+
+class LetterFormsGardenPage extends StatelessWidget {
+  const LetterFormsGardenPage({
+    super.key,
+    required this.completedLetterCount,
+    required this.completedSoundLessonCount,
+    required this.completedLessonIds,
+    required this.lessonProgressById,
+    required this.onOpenLesson,
+  });
+
+  final int completedLetterCount;
+  final int completedSoundLessonCount;
+  final Set<String> completedLessonIds;
+  final Map<String, int> lessonProgressById;
+  final ValueChanged<LetterFormLessonItem> onOpenLesson;
+
+  bool get _isUnlocked =>
+      completedLetterCount >= letterFormsGardenLetterThreshold &&
+      completedSoundLessonCount >= letterFormsGardenSoundThreshold;
+
+  LetterFormLessonCardState _cardStateFor(
+    int index,
+    LetterFormLessonItem lesson,
+  ) {
+    if (completedLessonIds.contains(lesson.id)) {
+      return LetterFormLessonCardState.completed;
+    }
+    final progress = lessonProgressById[lesson.id] ?? 0;
+    if (progress > 0) return LetterFormLessonCardState.inProgress;
+    if (index < letterFormsGardenAlwaysOpenCount) {
+      return index == completedLessonIds.length
+          ? LetterFormLessonCardState.next
+          : LetterFormLessonCardState.open;
+    }
+    if (!_isUnlocked) return LetterFormLessonCardState.locked;
+    final previewLimit = (completedLessonIds.length + 2).clamp(
+      letterFormsGardenAlwaysOpenCount,
+      letterFormLessons.length,
+    );
+    if (index == completedLessonIds.length) {
+      return LetterFormLessonCardState.next;
+    }
+    if (index < previewLimit) return LetterFormLessonCardState.open;
+    return LetterFormLessonCardState.locked;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final progress = letterFormLessons.isEmpty
+        ? 0.0
+        : completedLessonIds.length / letterFormLessons.length;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            const Expanded(child: PageTitle('Harf Halleri Bahçesi')),
+            MiniBadge(
+              _isUnlocked ? 'Açık' : 'Hazırlık',
+              color: SayeColors.accent,
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        const Text(
+          'Harflerin başta, ortada ve sonda nasıl göründüğünü keşfet.',
+          style: TextStyle(
+            color: SayeColors.muted,
+            fontWeight: FontWeight.w600,
+            height: 1.45,
+          ),
+        ),
+        const SizedBox(height: 18),
+        SayeCard(
+          color: SayeColors.sand.withValues(alpha: .45),
+          borderColor: SayeColors.clay,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SayeProgressBar(
+                label:
+                    '${completedLessonIds.length}/${letterFormLessons.length} ders tamamlandı',
+                value: progress.clamp(0, 1),
+                color: SayeColors.accent,
+              ),
+              const SizedBox(height: 12),
+              Text(
+                _isUnlocked
+                    ? 'Bu bahçede harflerin tek başına, başta, ortada ve sonda nasıl göründüğünü sakin sakin keşfedeceğiz.'
+                    : 'Önce birkaç harf ve sesi birlikte öğrenelim. Sonra harflerin farklı görünümlerine geçeceğiz.',
+                style: const TextStyle(
+                  color: SayeColors.muted,
+                  fontWeight: FontWeight.w700,
+                  height: 1.42,
+                ),
+              ),
+              if (!_isUnlocked) ...[
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: [
+                    MiniBadge(
+                      '$completedLetterCount/$letterFormsGardenLetterThreshold harf tamamlandı',
+                      color: SayeColors.primary,
+                    ),
+                    MiniBadge(
+                      '$completedSoundLessonCount/$letterFormsGardenSoundThreshold ses dersi tamamlandı',
+                      color: SayeColors.secondary,
+                    ),
+                  ],
+                ),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: 22),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final columns = constraints.maxWidth >= 980
+                ? 3
+                : constraints.maxWidth >= 640
+                ? 2
+                : 1;
+            return GridView.builder(
+              itemCount: letterFormLessons.length,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: columns,
+                crossAxisSpacing: 18,
+                mainAxisSpacing: 18,
+                mainAxisExtent: columns == 1 ? 314 : 346,
+              ),
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemBuilder: (context, index) {
+                final lesson = letterFormLessons[index];
+                return LetterFormLessonCard(
+                  lesson: lesson,
+                  state: _cardStateFor(index, lesson),
+                  moduleUnlocked: _isUnlocked,
+                  stepProgress: lessonProgressById[lesson.id] ?? 0,
+                  onTap: () => onOpenLesson(lesson),
+                );
+              },
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class LetterFormLessonCard extends StatelessWidget {
+  const LetterFormLessonCard({
+    super.key,
+    required this.lesson,
+    required this.state,
+    required this.moduleUnlocked,
+    required this.stepProgress,
+    required this.onTap,
+  });
+
+  final LetterFormLessonItem lesson;
+  final LetterFormLessonCardState state;
+  final bool moduleUnlocked;
+  final int stepProgress;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = switch (state) {
+      LetterFormLessonCardState.completed ||
+      LetterFormLessonCardState.inProgress ||
+      LetterFormLessonCardState.next ||
+      LetterFormLessonCardState.open => true,
+      LetterFormLessonCardState.locked => false,
+    };
+    final badge = switch (state) {
+      LetterFormLessonCardState.completed => 'Tamamlandı',
+      LetterFormLessonCardState.inProgress => 'Devam Et',
+      LetterFormLessonCardState.next => 'Sıradaki',
+      LetterFormLessonCardState.open => 'Açık',
+      LetterFormLessonCardState.locked => 'Biraz Sonra',
+    };
+    final badgeColor = switch (state) {
+      LetterFormLessonCardState.completed => SayeColors.accent,
+      LetterFormLessonCardState.inProgress => SayeColors.primary,
+      LetterFormLessonCardState.next => SayeColors.accent,
+      LetterFormLessonCardState.open => SayeColors.primary,
+      LetterFormLessonCardState.locked => SayeColors.muted,
+    };
+    final progressValue = completedLetterFormLessonProgress(
+      stepProgress,
+      state,
+    );
+    final progressLabel = switch (state) {
+      LetterFormLessonCardState.completed =>
+        '$letterFormLessonStepCount/$letterFormLessonStepCount adım',
+      LetterFormLessonCardState.inProgress =>
+        '$stepProgress/$letterFormLessonStepCount adım',
+      LetterFormLessonCardState.next ||
+      LetterFormLessonCardState.open => '0/$letterFormLessonStepCount adım',
+      LetterFormLessonCardState.locked => 'Önce birkaç harfi keşfedelim.',
+    };
+    final focusLetter = letterFormByName(lesson.focusLetterName);
+    return InkWell(
+      onTap: enabled ? onTap : null,
+      borderRadius: BorderRadius.circular(28),
+      child: SayeCard(
+        color: enabled ? Colors.white : SayeColors.sand.withValues(alpha: .52),
+        borderColor: enabled
+            ? SayeColors.accent.withValues(alpha: .18)
+            : SayeColors.clay,
+        child: Opacity(
+          opacity: enabled ? 1 : .9,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const CircleBadge(
+                    icon: Icons.format_shapes_rounded,
+                    color: SayeColors.accent,
+                    size: 56,
+                    square: true,
+                    white: true,
+                  ),
+                  const Spacer(),
+                  MiniBadge(
+                    badge,
+                    color: badgeColor,
+                    solid: state == LetterFormLessonCardState.next,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Text(
+                lesson.title,
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                lesson.description,
+                style: const TextStyle(
+                  color: SayeColors.muted,
+                  fontWeight: FontWeight.w600,
+                  height: 1.4,
+                ),
+              ),
+              const Spacer(),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: SayeColors.sand.withValues(alpha: .38),
+                  borderRadius: BorderRadius.circular(22),
+                  border: Border.all(color: SayeColors.clay),
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: _LetterFormPreviewPill(
+                        label: 'Tek',
+                        glyph: focusLetter.isolatedForm,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: _LetterFormPreviewPill(
+                        label: 'Başta',
+                        glyph: letterFormDisplayInitial(focusLetter),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: _LetterFormPreviewPill(
+                        label: 'Ortada',
+                        glyph: letterFormDisplayMedial(focusLetter),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: _LetterFormPreviewPill(
+                        label: 'Sonda',
+                        glyph: letterFormDisplayFinal(focusLetter),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Spacer(),
+              if (enabled) ...[
+                SayeProgressBar(
+                  label: progressLabel,
+                  value: progressValue,
+                  color: SayeColors.accent,
+                ),
+                const SizedBox(height: 12),
+              ] else ...[
+                Text(
+                  progressLabel,
+                  style: const TextStyle(
+                    color: SayeColors.muted,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 12),
+              ],
+              Row(
+                children: [
+                  Text(
+                    enabled
+                        ? state == LetterFormLessonCardState.inProgress
+                              ? 'Devam Et'
+                              : 'Keşfet'
+                        : 'Biraz Sonra',
+                    style: TextStyle(
+                      color: enabled ? SayeColors.accent : SayeColors.muted,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Icon(
+                    enabled ? Icons.arrow_forward_rounded : Icons.lock_rounded,
+                    color: enabled ? SayeColors.accent : SayeColors.muted,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+double completedLetterFormLessonProgress(
+  int stepProgress,
+  LetterFormLessonCardState state,
+) {
+  if (state == LetterFormLessonCardState.completed) return 1;
+  if (stepProgress <= 0) return 0;
+  return (stepProgress / letterFormLessonStepCount).clamp(0, 1).toDouble();
+}
+
+void showLetterFormLessonFlow(
+  BuildContext context,
+  LetterFormLessonItem lesson, {
+  required ValueChanged<String> onComplete,
+  required void Function(String lessonId, int step) onProgress,
+  LetterFormLessonItem? nextLesson,
+  ValueChanged<LetterFormLessonItem>? onOpenLesson,
+}) {
+  showDialog<void>(
+    context: context,
+    builder: (context) => _LetterFormLessonFlowDialog(
+      lesson: lesson,
+      onComplete: onComplete,
+      onProgress: onProgress,
+      nextLesson: nextLesson,
+      onOpenLesson: onOpenLesson,
+    ),
+  );
+}
+
+class _LetterFormLessonFlowDialog extends StatefulWidget {
+  const _LetterFormLessonFlowDialog({
+    required this.lesson,
+    required this.onComplete,
+    required this.onProgress,
+    this.nextLesson,
+    this.onOpenLesson,
+  });
+
+  final LetterFormLessonItem lesson;
+  final ValueChanged<String> onComplete;
+  final void Function(String lessonId, int step) onProgress;
+  final LetterFormLessonItem? nextLesson;
+  final ValueChanged<LetterFormLessonItem>? onOpenLesson;
+
+  @override
+  State<_LetterFormLessonFlowDialog> createState() =>
+      _LetterFormLessonFlowDialogState();
+}
+
+class _LetterFormLessonFlowDialogState
+    extends State<_LetterFormLessonFlowDialog> {
+  int activeStep = 0;
+  bool _completedReported = false;
+  int? _selectedQuizIndex;
+  bool? _quizSuccess;
+
+  LetterFormLessonItem get lesson => widget.lesson;
+  LetterFormItem get focusLetter => letterFormByName(lesson.focusLetterName);
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _reportProgress();
+    });
+  }
+
+  void _reportProgress() {
+    widget.onProgress(lesson.id, activeStep + 1);
+  }
+
+  void _markCompletedOnce() {
+    if (_completedReported) return;
+    _completedReported = true;
+    widget.onComplete(lesson.id);
+    widget.onProgress(lesson.id, letterFormLessonStepCount);
+  }
+
+  void next() {
+    if (activeStep >= letterFormLessonStepCount - 1) return;
+    if (activeStep == letterFormLessonStepCount - 2) {
+      _markCompletedOnce();
+    }
+    setState(() => activeStep++);
+    _reportProgress();
+  }
+
+  void back() {
+    if (activeStep == 0) return;
+    setState(() => activeStep--);
+    _reportProgress();
+  }
+
+  void _answerQuiz(int index) {
+    setState(() {
+      _selectedQuizIndex = index;
+      _quizSuccess = index == lesson.correctOptionIndex;
+    });
+  }
+
+  void _openNextLesson() {
+    final nextLesson = widget.nextLesson;
+    final onOpenLesson = widget.onOpenLesson;
+    Navigator.of(context).pop();
+    if (nextLesson == null || onOpenLesson == null) return;
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => onOpenLesson(nextLesson),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final showFooter = activeStep < letterFormLessonStepCount - 1;
+    return Dialog.fullscreen(
+      backgroundColor: SayeColors.background,
+      child: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(28),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  IconButton.filledTonal(
+                    onPressed: () => Navigator.of(context).pop(),
+                    icon: const Icon(Icons.close_rounded),
+                  ),
+                  const SizedBox(width: 18),
+                  Expanded(
+                    child: SayeProgressBar(
+                      label:
+                          '${activeStep + 1}. Adım: ${_letterFormStepTitle(activeStep)}',
+                      value: (activeStep + 1) / letterFormLessonStepCount,
+                      color: SayeColors.accent,
+                    ),
+                  ),
+                  const SizedBox(width: 18),
+                  MiniBadge(
+                    '${activeStep + 1}/$letterFormLessonStepCount',
+                    color: SayeColors.accent,
+                  ),
+                ],
+              ),
+              Expanded(
+                child: Center(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.symmetric(vertical: 22),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 860),
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 220),
+                        child: _stepContent(),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              if (showFooter)
+                FlowFooter(
+                  backEnabled: activeStep > 0,
+                  onBack: back,
+                  nextLabel: activeStep == letterFormLessonStepCount - 2
+                      ? 'Tamamlama Ekranına Geç'
+                      : 'Sıradaki Adım',
+                  nextIcon: activeStep == letterFormLessonStepCount - 2
+                      ? Icons.check_rounded
+                      : Icons.arrow_forward_rounded,
+                  color: SayeColors.accent,
+                  onNext: next,
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _stepContent() {
+    return switch (activeStep) {
+      0 => _introStep(),
+      1 => _formStep(
+        title: 'Tek Başına',
+        description: 'Bu harf tek başınayken böyle görünür.',
+        form: focusLetter.isolatedForm,
+      ),
+      2 => _formStep(
+        title: 'Başta',
+        description: focusLetter.joinsToNext
+            ? 'Kelimenin başında böyle görünür.'
+            : 'Bu harf başta da kendi halinde durur.',
+        form: letterFormDisplayInitial(focusLetter),
+      ),
+      3 => _formStep(
+        title: 'Ortada',
+        description: focusLetter.joinsToNext
+            ? 'Ortada iki yana bağlanabilir.'
+            : 'Ortada olsa bile sonrakine bağlanmaz.',
+        form: letterFormDisplayMedial(focusLetter),
+      ),
+      4 => _formStep(
+        title: 'Sonda',
+        description: 'Kelimenin sonunda böyle görünür.',
+        form: letterFormDisplayFinal(focusLetter),
+      ),
+      5 => _quizStep(),
+      6 => _completionStep(),
+      _ => const SizedBox.shrink(),
+    };
+  }
+
+  Widget _introStep() {
+    return SoundLessonStepView(
+      key: const ValueKey('letter-form-intro-step'),
+      title: 'Bu Harf: ${focusLetter.name}',
+      description: lesson.introText,
+      child: SayeCard(
+        color: Colors.white,
+        borderColor: SayeColors.clay,
+        child: Column(
+          children: [
+            _LetterFormBigCard(
+              label: focusLetter.name,
+              glyph: focusLetter.baseGlyph,
+              color: SayeColors.accent,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              focusLetter.note,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: SayeColors.muted,
+                fontWeight: FontWeight.w700,
+                height: 1.42,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _formStep({
+    required String title,
+    required String description,
+    required String form,
+  }) {
+    return SoundLessonStepView(
+      key: ValueKey('letter-form-$title'),
+      title: title,
+      description: description,
+      child: SayeCard(
+        color: Colors.white,
+        borderColor: SayeColors.clay,
+        child: _LetterFormBigCard(
+          label: title,
+          glyph: form,
+          color: SayeColors.accent,
+        ),
+      ),
+    );
+  }
+
+  Widget _quizStep() {
+    return SoundLessonStepView(
+      key: const ValueKey('letter-form-quiz-step'),
+      title: 'Mini Oyun',
+      description: lesson.quizPrompt,
+      child: Column(
+        children: [
+          for (final entry in lesson.quizOptions.asMap().entries)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: LetterFormOptionCard(
+                option: entry.value,
+                selected: _selectedQuizIndex == entry.key,
+                correct:
+                    _quizSuccess == true &&
+                    entry.key == lesson.correctOptionIndex,
+                wrong: _quizSuccess == false && _selectedQuizIndex == entry.key,
+                onTap: () => _answerQuiz(entry.key),
+              ),
+            ),
+          if (_quizSuccess != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              _quizSuccess!
+                  ? 'Harika, doğru hali buldun.'
+                  : 'Bir daha bakalım.',
+              style: TextStyle(
+                color: _quizSuccess!
+                    ? SayeColors.accent
+                    : SayeColors.terracotta,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _completionStep() {
+    return SoundLessonStepView(
+      key: const ValueKey('letter-form-complete-step'),
+      title: 'Harika',
+      description: lesson.completionText,
+      child: Column(
+        children: [
+          SayeCard(
+            color: SayeColors.accent.withValues(alpha: .08),
+            borderColor: SayeColors.accent.withValues(alpha: .18),
+            child: Row(
+              children: [
+                const CircleBadge(
+                  icon: Icons.workspace_premium_rounded,
+                  color: SayeColors.accent,
+                  size: 56,
+                  white: true,
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        lesson.completionText,
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      const Text(
+                        'Harfin farklı yerlerde nasıl göründüğünü keşfettin.',
+                        style: TextStyle(
+                          color: SayeColors.muted,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 18),
+          Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            alignment: WrapAlignment.center,
+            children: [
+              if (widget.nextLesson != null)
+                SayeButton(
+                  label: 'Sonraki Ders',
+                  icon: Icons.arrow_forward_rounded,
+                  color: SayeColors.accent,
+                  large: true,
+                  onTap: _openNextLesson,
+                ),
+              SayeButton(
+                label: 'Bahçeye Dön',
+                icon: Icons.grid_view_rounded,
+                color: Colors.white,
+                textColor: SayeColors.text,
+                borderColor: SayeColors.clay,
+                large: true,
+                onTap: () => Navigator.of(context).pop(),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+String _letterFormStepTitle(int step) {
+  return switch (step) {
+    0 => 'Tanışalım',
+    1 => 'Tek Başına Hali',
+    2 => 'Başta Hali',
+    3 => 'Ortada Hali',
+    4 => 'Sonda Hali',
+    5 => 'Mini Oyun',
+    6 => 'Mini Başarı',
+    _ => '',
+  };
+}
+
+class _LetterFormBigCard extends StatelessWidget {
+  const _LetterFormBigCard({
+    required this.label,
+    required this.glyph,
+    required this.color,
+  });
+
+  final String label;
+  final String glyph;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: SayeColors.sand.withValues(alpha: .36),
+        borderRadius: BorderRadius.circular(28),
+        border: Border.all(color: SayeColors.clay),
+      ),
+      child: Column(
+        children: [
+          MiniBadge(label, color: color, solid: true),
+          const SizedBox(height: 16),
+          _ArabicGlyphBox(text: glyph, fontSize: 118, color: color),
+        ],
+      ),
+    );
+  }
+}
+
+class _LetterFormPreviewPill extends StatelessWidget {
+  const _LetterFormPreviewPill({required this.label, required this.glyph});
+
+  final String label;
+  final String glyph;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 80,
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: SayeColors.clay),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 9,
+              color: SayeColors.muted,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Expanded(
+            child: Center(
+              child: _ArabicGlyphBox(
+                text: glyph,
+                fontSize: 22,
+                color: SayeColors.accent,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class LetterFormOptionCard extends StatelessWidget {
+  const LetterFormOptionCard({
+    super.key,
+    required this.option,
+    required this.selected,
+    required this.correct,
+    required this.wrong,
+    required this.onTap,
+  });
+
+  final LetterFormQuizOption option;
+  final bool selected;
+  final bool correct;
+  final bool wrong;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final borderColor = correct
+        ? SayeColors.accent
+        : wrong
+        ? SayeColors.terracotta
+        : selected
+        ? SayeColors.primary
+        : SayeColors.clay;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(24),
+      child: SayeCard(
+        color: correct
+            ? SayeColors.accent.withValues(alpha: .08)
+            : wrong
+            ? SayeColors.terracotta.withValues(alpha: .08)
+            : Colors.white,
+        borderColor: borderColor,
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                children: [
+                  _ArabicGlyphBox(
+                    text: option.display,
+                    fontSize: 56,
+                    color: SayeColors.accent,
+                  ),
+                  if (option.caption != null) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      option.caption!,
+                      style: const TextStyle(
+                        color: SayeColors.muted,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            if (correct)
+              const Icon(Icons.check_circle_rounded, color: SayeColors.accent)
+            else if (wrong)
+              const Icon(Icons.refresh_rounded, color: SayeColors.terracotta),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class JoiningGardenPage extends StatelessWidget {
+  const JoiningGardenPage({
+    super.key,
+    required this.completedLetterCount,
+    required this.completedSoundLessonCount,
+    required this.completedLetterFormLessonCount,
+    required this.completedLessonIds,
+    required this.lessonProgressById,
+    required this.onOpenLesson,
+  });
+
+  final int completedLetterCount;
+  final int completedSoundLessonCount;
+  final int completedLetterFormLessonCount;
+  final Set<String> completedLessonIds;
+  final Map<String, int> lessonProgressById;
+  final ValueChanged<JoiningLessonItem> onOpenLesson;
+
+  bool get _isUnlocked =>
+      bypassLearningLocks ||
+      (completedLetterCount >= joiningGardenLetterThreshold &&
+          completedSoundLessonCount >= joiningGardenSoundThreshold &&
+          completedLetterFormLessonCount >= joiningGardenLetterFormThreshold);
+
+  JoiningLessonCardState _cardStateFor(int index, JoiningLessonItem lesson) {
+    if (completedLessonIds.contains(lesson.id)) {
+      return JoiningLessonCardState.completed;
+    }
+    final progress = lessonProgressById[lesson.id] ?? 0;
+    if (progress > 0) return JoiningLessonCardState.inProgress;
+    if (bypassLearningLocks) {
+      return index == completedLessonIds.length
+          ? JoiningLessonCardState.next
+          : JoiningLessonCardState.open;
+    }
+    if (!_isUnlocked) {
+      return index == 0
+          ? JoiningLessonCardState.next
+          : JoiningLessonCardState.locked;
+    }
+    if (index < joiningGardenAlwaysOpenCount) {
+      return index == completedLessonIds.length
+          ? JoiningLessonCardState.next
+          : JoiningLessonCardState.open;
+    }
+    final previewLimit = (completedLessonIds.length + 2).clamp(
+      joiningGardenAlwaysOpenCount,
+      joiningLessons.length,
+    );
+    if (index == completedLessonIds.length) return JoiningLessonCardState.next;
+    if (index < previewLimit) return JoiningLessonCardState.open;
+    return JoiningLessonCardState.locked;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final progress = joiningLessons.isEmpty
+        ? 0.0
+        : completedLessonIds.length / joiningLessons.length;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            const Expanded(child: PageTitle('Birleştirme Bahçesi')),
+            MiniBadge('Açık', color: SayeColors.terracotta),
+          ],
+        ),
+        const SizedBox(height: 8),
+        const Text(
+          'Öğrendiğin harfleri yan yana getir ve okumaya hazırlan.',
+          style: TextStyle(
+            color: SayeColors.muted,
+            fontWeight: FontWeight.w600,
+            height: 1.45,
+          ),
+        ),
+        const SizedBox(height: 18),
+        SayeCard(
+          color: SayeColors.sand.withValues(alpha: .45),
+          borderColor: SayeColors.clay,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SayeProgressBar(
+                label:
+                    '${completedLessonIds.length}/${joiningLessons.length} ders tamamlandı',
+                value: progress.clamp(0, 1),
+                color: SayeColors.terracotta,
+              ),
+              const SizedBox(height: 12),
+              Text(
+                _isUnlocked
+                    ? 'Her derste iki ya da üç küçük sesi yan yana getiriyoruz. Önce dinleyecek, sonra doğru sırayı bulacağız.'
+                    : 'Önce birkaç harf ve sesi birlikte öğrenelim. Hazır olunca ilk birleştirme dersleri açılacak.',
+                style: const TextStyle(
+                  color: SayeColors.muted,
+                  fontWeight: FontWeight.w700,
+                  height: 1.42,
+                ),
+              ),
+              if (!_isUnlocked && !bypassLearningLocks) ...[
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: [
+                    MiniBadge(
+                      '$completedLetterCount/$joiningGardenLetterThreshold harf tamamlandı',
+                      color: SayeColors.accent,
+                    ),
+                    MiniBadge(
+                      '$completedSoundLessonCount/$joiningGardenSoundThreshold ses dersi tamamlandı',
+                      color: SayeColors.secondary,
+                    ),
+                    MiniBadge(
+                      '$completedLetterFormLessonCount/$joiningGardenLetterFormThreshold harf hali dersi tamamlandı',
+                      color: SayeColors.accent,
+                    ),
+                  ],
+                ),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: 22),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final columns = constraints.maxWidth >= 980
+                ? 3
+                : constraints.maxWidth >= 640
+                ? 2
+                : 1;
+            return GridView.builder(
+              itemCount: joiningLessons.length,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: columns,
+                crossAxisSpacing: 18,
+                mainAxisSpacing: 18,
+                mainAxisExtent: columns == 1 ? 248 : 272,
+              ),
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemBuilder: (context, index) {
+                final lesson = joiningLessons[index];
+                return JoiningLessonCard(
+                  lesson: lesson,
+                  state: _cardStateFor(index, lesson),
+                  moduleUnlocked: _isUnlocked,
+                  stepProgress: lessonProgressById[lesson.id] ?? 0,
+                  onTap: () => onOpenLesson(lesson),
+                );
+              },
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class JoiningLessonCard extends StatelessWidget {
+  const JoiningLessonCard({
+    super.key,
+    required this.lesson,
+    required this.state,
+    required this.moduleUnlocked,
+    required this.stepProgress,
+    required this.onTap,
+  });
+
+  final JoiningLessonItem lesson;
+  final JoiningLessonCardState state;
+  final bool moduleUnlocked;
+  final int stepProgress;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = switch (state) {
+      JoiningLessonCardState.completed ||
+      JoiningLessonCardState.inProgress ||
+      JoiningLessonCardState.next ||
+      JoiningLessonCardState.open => true,
+      JoiningLessonCardState.locked => false,
+    };
+    final badge = switch (state) {
+      JoiningLessonCardState.completed => 'Tamamlandı',
+      JoiningLessonCardState.inProgress => 'Devam Et',
+      JoiningLessonCardState.next => 'Sıradaki',
+      JoiningLessonCardState.open => 'Açık',
+      JoiningLessonCardState.locked =>
+        moduleUnlocked ? 'Biraz Sonra' : 'Önce Temel Dersler',
+    };
+    final badgeColor = switch (state) {
+      JoiningLessonCardState.completed => SayeColors.terracotta,
+      JoiningLessonCardState.inProgress => SayeColors.primary,
+      JoiningLessonCardState.next => SayeColors.accent,
+      JoiningLessonCardState.open => SayeColors.primary,
+      JoiningLessonCardState.locked => SayeColors.muted,
+    };
+    final progressValue = completedJoiningLessonProgress(stepProgress, state);
+    final progressLabel = switch (state) {
+      JoiningLessonCardState.completed =>
+        '$joiningLessonStepCount/$joiningLessonStepCount adım',
+      JoiningLessonCardState.inProgress =>
+        '$stepProgress/$joiningLessonStepCount adım',
+      JoiningLessonCardState.next ||
+      JoiningLessonCardState.open => '0/$joiningLessonStepCount adım',
+      JoiningLessonCardState.locked =>
+        moduleUnlocked
+            ? 'Önce sıradaki dersi tamamlayalım.'
+            : 'Önce birkaç harf ve sesi keşfedelim.',
+    };
+
+    return InkWell(
+      onTap: enabled ? onTap : null,
+      borderRadius: BorderRadius.circular(28),
+      child: SayeCard(
+        color: enabled ? Colors.white : SayeColors.sand.withValues(alpha: .52),
+        borderColor: enabled
+            ? SayeColors.terracotta.withValues(alpha: .18)
+            : SayeColors.clay,
+        child: Opacity(
+          opacity: enabled ? 1 : .9,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const CircleBadge(
+                    icon: Icons.hub_rounded,
+                    color: SayeColors.terracotta,
+                    size: 56,
+                    square: true,
+                    white: true,
+                  ),
+                  const Spacer(),
+                  MiniBadge(
+                    badge,
+                    color: badgeColor,
+                    solid: state == JoiningLessonCardState.next,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Text(
+                lesson.title,
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                lesson.description,
+                style: const TextStyle(
+                  color: SayeColors.muted,
+                  fontWeight: FontWeight.w600,
+                  height: 1.4,
+                ),
+              ),
+              const Spacer(),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: SayeColors.sand.withValues(alpha: .38),
+                  borderRadius: BorderRadius.circular(22),
+                  border: Border.all(color: SayeColors.clay),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Küçük önizleme',
+                      style: TextStyle(
+                        fontSize: 10,
+                        color: SayeColors.muted,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: .6,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      joiningPreviewLabel(lesson.previewUnits),
+                      style: GoogleFonts.amiri(
+                        fontSize: 28,
+                        height: 1.5,
+                        fontWeight: FontWeight.w700,
+                        color: SayeColors.terracotta,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Spacer(),
+              if (enabled) ...[
+                SayeProgressBar(
+                  label: progressLabel,
+                  value: progressValue,
+                  color: SayeColors.terracotta,
+                ),
+                const SizedBox(height: 12),
+              ] else ...[
+                Text(
+                  progressLabel,
+                  style: const TextStyle(
+                    color: SayeColors.muted,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 12),
+              ],
+              Row(
+                children: [
+                  Text(
+                    enabled
+                        ? state == JoiningLessonCardState.inProgress
+                              ? 'Devam Et'
+                              : 'Derse Başla'
+                        : 'Hazırlık',
+                    style: TextStyle(
+                      color: enabled ? SayeColors.terracotta : SayeColors.muted,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Icon(
+                    enabled ? Icons.arrow_forward_rounded : Icons.lock_rounded,
+                    color: enabled ? SayeColors.terracotta : SayeColors.muted,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+double completedJoiningLessonProgress(
+  int stepProgress,
+  JoiningLessonCardState state,
+) {
+  if (state == JoiningLessonCardState.completed) return 1;
+  if (stepProgress <= 0) return 0;
+  return (stepProgress / joiningLessonStepCount).clamp(0, 1).toDouble();
+}
+
+void showJoiningLessonFlow(
+  BuildContext context,
+  JoiningLessonItem lesson, {
+  required ValueChanged<String> onComplete,
+  required void Function(String lessonId, int step) onProgress,
+  JoiningLessonItem? nextLesson,
+  ValueChanged<JoiningLessonItem>? onOpenLesson,
+}) {
+  showDialog<void>(
+    context: context,
+    builder: (context) => _JoiningLessonFlowDialog(
+      lesson: lesson,
+      onComplete: onComplete,
+      onProgress: onProgress,
+      nextLesson: nextLesson,
+      onOpenLesson: onOpenLesson,
+    ),
+  );
+}
+
+class _JoiningLessonFlowDialog extends StatefulWidget {
+  const _JoiningLessonFlowDialog({
+    required this.lesson,
+    required this.onComplete,
+    required this.onProgress,
+    this.nextLesson,
+    this.onOpenLesson,
+  });
+
+  final JoiningLessonItem lesson;
+  final ValueChanged<String> onComplete;
+  final void Function(String lessonId, int step) onProgress;
+  final JoiningLessonItem? nextLesson;
+  final ValueChanged<JoiningLessonItem>? onOpenLesson;
+
+  @override
+  State<_JoiningLessonFlowDialog> createState() =>
+      _JoiningLessonFlowDialogState();
+}
+
+class _JoiningLessonFlowDialogState extends State<_JoiningLessonFlowDialog> {
+  int activeStep = 0;
+  late final AudioPlayer _audioPlayer;
+  bool _audioBusy = false;
+  String? _activeAudioId;
+  int _playSession = 0;
+  bool _completedReported = false;
+  final List<int> _selectedMatchIndices = <int>[];
+  bool? _matchSuccess;
+  int? _selectedQuizIndex;
+  bool? _quizSuccess;
+
+  JoiningLessonItem get lesson => widget.lesson;
+
+  @override
+  void initState() {
+    super.initState();
+    _audioPlayer = AudioPlayer();
+    _audioPlayer.setReleaseMode(ReleaseMode.stop);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _reportProgress();
+    });
+  }
+
+  @override
+  void dispose() {
+    _playSession++;
+    unawaited(_audioPlayer.stop());
+    _audioPlayer.dispose();
+    super.dispose();
+  }
+
+  void _reportProgress() {
+    widget.onProgress(lesson.id, activeStep + 1);
+  }
+
+  void _markCompletedOnce() {
+    if (_completedReported) return;
+    _completedReported = true;
+    widget.onComplete(lesson.id);
+    widget.onProgress(lesson.id, joiningLessonStepCount);
+  }
+
+  Future<void> _playSequence(
+    List<JoiningLessonUnit> units,
+    String audioId,
+  ) async {
+    final session = ++_playSession;
+    try {
+      setState(() {
+        _audioBusy = true;
+        _activeAudioId = audioId;
+      });
+      await _audioPlayer.stop();
+      for (final unit in units) {
+        if (!mounted || session != _playSession) return;
+        final completer = Completer<void>();
+        late final StreamSubscription<void> sub;
+        sub = _audioPlayer.onPlayerComplete.listen((_) {
+          if (!completer.isCompleted) completer.complete();
+        });
+        await _audioPlayer.play(AssetSource(joiningAudioAsset(unit)));
+        await completer.future.timeout(
+          const Duration(seconds: 5),
+          onTimeout: () {},
+        );
+        await sub.cancel();
+        await Future<void>.delayed(const Duration(milliseconds: 180));
+      }
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Ses şu an çalınamadı.')));
+    } finally {
+      if (mounted && session == _playSession) {
+        setState(() {
+          _audioBusy = false;
+          _activeAudioId = null;
+        });
+      }
+    }
+  }
+
+  void _toggleMatchChoice(int index) {
+    if (_selectedMatchIndices.contains(index)) return;
+    setState(() {
+      _selectedMatchIndices.add(index);
+      if (_selectedMatchIndices.length == lesson.units.length) {
+        _matchSuccess = true;
+        for (var i = 0; i < lesson.units.length; i++) {
+          final selected = lesson.matchPool[_selectedMatchIndices[i]];
+          final target = lesson.units[i];
+          if (selected.letterName != target.letterName ||
+              selected.markType != target.markType) {
+            _matchSuccess = false;
+            break;
+          }
+        }
+      }
+    });
+  }
+
+  void _resetMatch() {
+    setState(() {
+      _selectedMatchIndices.clear();
+      _matchSuccess = null;
+    });
+  }
+
+  void _answerQuiz(int index) {
+    setState(() {
+      _selectedQuizIndex = index;
+      _quizSuccess = index == lesson.correctOptionIndex;
+    });
+  }
+
+  void next() {
+    if (activeStep >= joiningLessonStepCount - 1) return;
+    if (activeStep == joiningLessonStepCount - 2) {
+      _markCompletedOnce();
+    }
+    setState(() => activeStep++);
+    _reportProgress();
+  }
+
+  void back() {
+    if (activeStep == 0) return;
+    setState(() => activeStep--);
+    _reportProgress();
+  }
+
+  void _openNextLesson() {
+    final nextLesson = widget.nextLesson;
+    final onOpenLesson = widget.onOpenLesson;
+    Navigator.of(context).pop();
+    if (nextLesson == null || onOpenLesson == null) return;
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => onOpenLesson(nextLesson),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final showFooter = activeStep < joiningLessonStepCount - 1;
+    return Dialog.fullscreen(
+      backgroundColor: SayeColors.background,
+      child: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(28),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  IconButton.filledTonal(
+                    onPressed: () => Navigator.of(context).pop(),
+                    icon: const Icon(Icons.close_rounded),
+                  ),
+                  const SizedBox(width: 18),
+                  Expanded(
+                    child: SayeProgressBar(
+                      label:
+                          '${activeStep + 1}. Adım: ${_joiningStepTitle(activeStep, lesson)}',
+                      value: (activeStep + 1) / joiningLessonStepCount,
+                      color: SayeColors.terracotta,
+                    ),
+                  ),
+                  const SizedBox(width: 18),
+                  MiniBadge(
+                    '${activeStep + 1}/$joiningLessonStepCount',
+                    color: SayeColors.accent,
+                  ),
+                ],
+              ),
+              Expanded(
+                child: Center(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.symmetric(vertical: 22),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 880),
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 220),
+                        child: _stepContent(),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              if (showFooter)
+                FlowFooter(
+                  backEnabled: activeStep > 0,
+                  onBack: back,
+                  nextLabel: activeStep == joiningLessonStepCount - 2
+                      ? 'Tamamlama Ekranına Geç'
+                      : 'Sıradaki Adım',
+                  nextIcon: activeStep == joiningLessonStepCount - 2
+                      ? Icons.check_rounded
+                      : Icons.arrow_forward_rounded,
+                  color: SayeColors.terracotta,
+                  onNext: next,
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _stepContent() {
+    return switch (activeStep) {
+      0 => _introStep(),
+      1 => _singleGlyphStep(
+        title: 'İlk Harfi Gör',
+        description: lesson.firstStepText,
+        units: [lesson.units.first],
+      ),
+      2 => _singleGlyphStep(
+        title: 'İkinci Harfi Gör',
+        description: lesson.secondStepText,
+        units: lesson.units.skip(1).toList(),
+      ),
+      3 => _listenStep(),
+      4 => _matchStep(),
+      5 => _quizStep(),
+      6 => _completionStep(),
+      _ => const SizedBox.shrink(),
+    };
+  }
+
+  Widget _introStep() {
+    return SoundLessonStepView(
+      key: const ValueKey('joining-intro-step'),
+      title: 'Bugün Ne Yapacağız?',
+      description: lesson.introText,
+      child: SayeCard(
+        color: Colors.white,
+        borderColor: SayeColors.clay,
+        child: Column(
+          children: [
+            _JoiningFormStage(
+              units: lesson.previewUnits,
+              color: SayeColors.terracotta,
+              showConnector: true,
+            ),
+            const SizedBox(height: 16),
+            const Text(
+              'Şimdi bu küçük yapıyı birlikte dinleyip sıraya koyacağız.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: SayeColors.muted,
+                fontWeight: FontWeight.w700,
+                height: 1.42,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _singleGlyphStep({
+    required String title,
+    required String description,
+    required List<JoiningLessonUnit> units,
+  }) {
+    final audioId = '$title-${lesson.id}';
+    final active = _audioBusy && _activeAudioId == audioId;
+    return SoundLessonStepView(
+      key: ValueKey('joining-glyph-$title'),
+      title: title,
+      description: description,
+      child: Column(
+        children: [
+          SayeCard(
+            color: Colors.white,
+            borderColor: SayeColors.clay,
+            child: _JoiningFormStage(
+              units: units,
+              color: SayeColors.terracotta,
+              showConnector: units.length > 1,
+            ),
+          ),
+          const SizedBox(height: 18),
+          SayeButton(
+            label: active ? 'Çalıyor' : 'Dinle',
+            icon: active ? Icons.volume_up_rounded : Icons.play_arrow_rounded,
+            color: SayeColors.terracotta,
+            large: true,
+            onTap: () => _playSequence(units, audioId),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _listenStep() {
+    final active = _audioBusy && _activeAudioId == '${lesson.id}-listen';
+    return SoundLessonStepView(
+      key: const ValueKey('joining-listen-step'),
+      title: 'Birlikte Dinle',
+      description: lesson.listenPrompt,
+      child: SayeCard(
+        color: Colors.white,
+        borderColor: SayeColors.clay,
+        child: Column(
+          children: [
+            _JoiningFormStage(
+              units: lesson.units,
+              color: SayeColors.terracotta,
+              showConnector: true,
+            ),
+            const SizedBox(height: 18),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+              decoration: BoxDecoration(
+                color: SayeColors.sand.withValues(alpha: .35),
+                borderRadius: BorderRadius.circular(24),
+                border: Border.all(color: SayeColors.clay),
+              ),
+              child: Column(
+                children: [
+                  const Text(
+                    'Birleşmiş hali',
+                    style: TextStyle(
+                      fontSize: 10,
+                      color: SayeColors.muted,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: .7,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  _ArabicGlyphBox(
+                    text: joiningCombinedForm(lesson.units),
+                    fontSize: 84,
+                    color: SayeColors.terracotta,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 18),
+            SayeButton(
+              label: active ? 'Çalıyor' : 'Birlikte Dinle',
+              icon: active ? Icons.volume_up_rounded : Icons.play_arrow_rounded,
+              color: SayeColors.terracotta,
+              large: true,
+              onTap: () => _playSequence(lesson.units, '${lesson.id}-listen'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _matchStep() {
+    final selectedUnits = [
+      for (final index in _selectedMatchIndices) lesson.matchPool[index],
+    ];
+    return SoundLessonStepView(
+      key: const ValueKey('joining-match-step'),
+      title: 'Doğru Eşleştirme',
+      description: lesson.matchPrompt,
+      child: Column(
+        children: [
+          SayeCard(
+            color: Colors.white,
+            borderColor: SayeColors.clay,
+            child: Column(
+              children: [
+                _JoiningSelectionStrip(
+                  units: selectedUnits,
+                  expectedCount: lesson.units.length,
+                ),
+                const SizedBox(height: 16),
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    for (final entry in lesson.matchPool.asMap().entries)
+                      _JoinChoiceChip(
+                        label: joiningUnitForm(entry.value),
+                        selected: _selectedMatchIndices.contains(entry.key),
+                        onTap: () => _toggleMatchChoice(entry.key),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    SayeButton(
+                      label: 'Sıfırla',
+                      icon: Icons.refresh_rounded,
+                      color: Colors.white,
+                      textColor: SayeColors.text,
+                      borderColor: SayeColors.clay,
+                      onTap: _resetMatch,
+                    ),
+                    if (_matchSuccess != null)
+                      MiniBadge(
+                        _matchSuccess!
+                            ? 'Harika, doğru sırayı buldun.'
+                            : 'Bir daha bakalım.',
+                        color: _matchSuccess!
+                            ? SayeColors.terracotta
+                            : SayeColors.accent,
+                        solid: _matchSuccess!,
+                      ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _quizStep() {
+    return SoundLessonStepView(
+      key: const ValueKey('joining-quiz-step'),
+      title: 'Mini Oyun',
+      description: lesson.quizPrompt,
+      child: Column(
+        children: [
+          for (final entry in lesson.quizOptions.asMap().entries)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: JoiningOptionCard(
+                units: entry.value,
+                selected: _selectedQuizIndex == entry.key,
+                correct:
+                    _quizSuccess == true &&
+                    entry.key == lesson.correctOptionIndex,
+                wrong: _quizSuccess == false && _selectedQuizIndex == entry.key,
+                onTap: () => _answerQuiz(entry.key),
+              ),
+            ),
+          if (_quizSuccess != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              _quizSuccess!
+                  ? 'Harika, doğru birleşimi buldun.'
+                  : 'Bir daha bakalım.',
+              style: TextStyle(
+                color: _quizSuccess!
+                    ? SayeColors.terracotta
+                    : SayeColors.accent,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _completionStep() {
+    return SoundLessonStepView(
+      key: const ValueKey('joining-complete-step'),
+      title: 'Harika',
+      description: lesson.completionText,
+      child: Column(
+        children: [
+          SayeCard(
+            color: SayeColors.terracotta.withValues(alpha: .08),
+            borderColor: SayeColors.terracotta.withValues(alpha: .18),
+            child: Row(
+              children: [
+                const CircleBadge(
+                  icon: Icons.auto_awesome_rounded,
+                  color: SayeColors.terracotta,
+                  size: 56,
+                  white: true,
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        lesson.completionText,
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      const Text(
+                        'İki ya da üç küçük sesi yan yana getirdin.',
+                        style: TextStyle(
+                          color: SayeColors.muted,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 18),
+          Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            alignment: WrapAlignment.center,
+            children: [
+              if (widget.nextLesson != null)
+                SayeButton(
+                  label: 'Sonraki Ders',
+                  icon: Icons.arrow_forward_rounded,
+                  color: SayeColors.terracotta,
+                  large: true,
+                  onTap: _openNextLesson,
+                ),
+              SayeButton(
+                label: 'Bahçeye Dön',
+                icon: Icons.grid_view_rounded,
+                color: Colors.white,
+                textColor: SayeColors.text,
+                borderColor: SayeColors.clay,
+                large: true,
+                onTap: () => Navigator.of(context).pop(),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+String _joiningStepTitle(int step, JoiningLessonItem lesson) {
+  return switch (step) {
+    0 => 'Bugün Ne Yapacağız?',
+    1 => 'İlk Harfi Gör',
+    2 => 'İkinci Harfi Gör',
+    3 => 'Birlikte Dinle',
+    4 => 'Doğru Eşleştirme',
+    5 => 'Mini Oyun',
+    6 => '${lesson.title} Tamamlandı',
+    _ => '',
+  };
+}
+
+class _JoiningFormStage extends StatelessWidget {
+  const _JoiningFormStage({
+    required this.units,
+    required this.color,
+    this.showConnector = false,
+  });
+
+  final List<JoiningLessonUnit> units;
+  final Color color;
+  final bool showConnector;
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: 12,
+      runSpacing: 12,
+      alignment: WrapAlignment.center,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        for (var i = 0; i < units.length; i++) ...[
+          _JoinFormTile(text: joiningUnitForm(units[i]), color: color),
+          if (showConnector && i < units.length - 1)
+            Icon(Icons.add_rounded, color: SayeColors.clay, size: 24),
+        ],
+      ],
+    );
+  }
+}
+
+class _JoinFormTile extends StatelessWidget {
+  const _JoinFormTile({required this.text, required this.color});
+
+  final String text;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 120,
+      height: 110,
+      decoration: BoxDecoration(
+        color: SayeColors.sand.withValues(alpha: .36),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: SayeColors.clay),
+      ),
+      child: Center(
+        child: _ArabicGlyphBox(text: text, fontSize: 64, color: color),
+      ),
+    );
+  }
+}
+
+class _JoiningSelectionStrip extends StatelessWidget {
+  const _JoiningSelectionStrip({
+    required this.units,
+    required this.expectedCount,
+  });
+
+  final List<JoiningLessonUnit> units;
+  final int expectedCount;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: SayeColors.sand.withValues(alpha: .35),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: SayeColors.clay),
+      ),
+      child: Wrap(
+        spacing: 10,
+        runSpacing: 10,
+        alignment: WrapAlignment.center,
+        children: [
+          for (final unit in units)
+            _JoinChoiceChip(
+              label: joiningUnitForm(unit),
+              selected: true,
+              onTap: () {},
+            ),
+          for (var i = units.length; i < expectedCount; i++)
+            const _JoinChoiceChip(label: '...', selected: false),
+        ],
+      ),
+    );
+  }
+}
+
+class _JoinChoiceChip extends StatelessWidget {
+  const _JoinChoiceChip({
+    required this.label,
+    required this.selected,
+    this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(20),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+        decoration: BoxDecoration(
+          color: selected
+              ? SayeColors.terracotta.withValues(alpha: .14)
+              : Colors.white,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: selected
+                ? SayeColors.terracotta
+                : SayeColors.clay.withValues(alpha: .9),
+          ),
+        ),
+        child: Text(
+          label,
+          style: GoogleFonts.amiri(
+            fontSize: 28,
+            fontWeight: FontWeight.w700,
+            color: selected ? SayeColors.terracotta : SayeColors.text,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class JoiningOptionCard extends StatelessWidget {
+  const JoiningOptionCard({
+    super.key,
+    required this.units,
+    required this.selected,
+    required this.correct,
+    required this.wrong,
+    required this.onTap,
+  });
+
+  final List<JoiningLessonUnit> units;
+  final bool selected;
+  final bool correct;
+  final bool wrong;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final borderColor = correct
+        ? SayeColors.terracotta
+        : wrong
+        ? SayeColors.accent
+        : selected
+        ? SayeColors.primary
+        : SayeColors.clay;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(24),
+      child: SayeCard(
+        color: correct
+            ? SayeColors.terracotta.withValues(alpha: .08)
+            : wrong
+            ? SayeColors.accent.withValues(alpha: .08)
+            : Colors.white,
+        borderColor: borderColor,
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                joiningCombinedForm(units),
+                textAlign: TextAlign.center,
+                style: GoogleFonts.amiri(
+                  fontSize: 46,
+                  height: 1.5,
+                  fontWeight: FontWeight.w700,
+                  color: SayeColors.terracotta,
+                ),
+              ),
+            ),
+            if (correct)
+              const Icon(
+                Icons.check_circle_rounded,
+                color: SayeColors.terracotta,
+              )
+            else if (wrong)
+              const Icon(Icons.refresh_rounded, color: SayeColors.accent),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ArabicGlyphBox extends StatelessWidget {
+  const _ArabicGlyphBox({
+    required this.text,
+    required this.fontSize,
+    this.color = SayeColors.text,
+  });
+
+  final String text;
+  final double fontSize;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRect(
+      clipBehavior: Clip.none,
+      child: SizedBox(
+        height: fontSize * 1.55,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: fontSize * .08,
+              vertical: fontSize * .14,
+            ),
+            child: Text(
+              text,
+              textDirection: TextDirection.rtl,
+              textAlign: TextAlign.center,
+              strutStyle: StrutStyle(
+                forceStrutHeight: true,
+                height: 1.35,
+                fontSize: fontSize,
+              ),
+              style: GoogleFonts.amiri(
+                fontSize: fontSize,
+                height: 1.35,
+                fontWeight: FontWeight.w700,
+                color: color,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class LettersScreen extends StatefulWidget {
   const LettersScreen({
     super.key,
@@ -4107,7 +10510,8 @@ class LetterTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final locked = !completed && letter.status == 'Kilitli';
+    final locked =
+        !bypassLearningLocks && !completed && letter.status == 'Kilitli';
     return SayeCard(
       color: locked ? SayeColors.sand : Colors.white,
       borderColor: selected ? SayeColors.accent : Colors.white,
@@ -4628,17 +11032,27 @@ class _LetterFlowDialogState extends State<_LetterFlowDialog> {
         children: [
           const Overline('Tekerleme'),
           const SizedBox(height: 8),
-          Center(
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: .7),
+              borderRadius: BorderRadius.circular(22),
+              border: Border.all(color: SayeColors.clay.withValues(alpha: .6)),
+            ),
             child: Column(
               children: [
-                for (final line in letter.rhyme)
+                for (final entry in letter.rhyme.asMap().entries)
                   Padding(
-                    padding: const EdgeInsets.only(bottom: 4),
+                    padding: EdgeInsets.only(
+                      bottom: entry.key == letter.rhyme.length - 1 ? 0 : 8,
+                    ),
                     child: Text(
-                      line,
+                      entry.value,
                       textAlign: TextAlign.center,
                       style: const TextStyle(
-                        fontSize: 18,
+                        fontSize: 17,
+                        height: 1.4,
                         fontWeight: FontWeight.w900,
                       ),
                     ),
@@ -5044,6 +11458,10 @@ class VowelExamplesCard extends StatelessWidget {
                     Container(
                       width: 78,
                       height: 68,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 8,
+                      ),
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(18),
@@ -5054,13 +11472,17 @@ class VowelExamplesCard extends StatelessWidget {
                       child: Center(
                         child: Directionality(
                           textDirection: TextDirection.rtl,
-                          child: Text(
-                            '${letter.char}${example.mark}',
-                            style: const TextStyle(
-                              fontSize: 46,
-                              fontWeight: FontWeight.w900,
-                              color: SayeColors.text,
-                              height: 1,
+                          child: FittedBox(
+                            fit: BoxFit.contain,
+                            child: Text(
+                              '${letter.char}${example.mark}',
+                              maxLines: 1,
+                              style: const TextStyle(
+                                fontSize: 46,
+                                fontWeight: FontWeight.w900,
+                                color: SayeColors.text,
+                                height: 1,
+                              ),
                             ),
                           ),
                         ),
@@ -6814,9 +13236,13 @@ class _EzberFlowDialogState extends State<_EzberFlowDialog> {
   bool _audioBusy = false;
   bool _audioPaused = false;
   bool _audioHasSequence = false;
+  int _audioRepeatCount = 3;
+  int _audioCurrentRound = 0;
   int _audioSessionId = 0;
   Completer<void>? _audioPlaybackCompleter;
   StreamSubscription<void>? _audioPlaybackSubscription;
+  StreamSubscription<Duration>? _audioPositionSubscription;
+  StreamSubscription<Duration>? _audioDurationSubscription;
 
   EzberItem get ezber => widget.ezber;
   EzberCategory get category => categoryForEzber(ezber);
@@ -6826,11 +13252,14 @@ class _EzberFlowDialogState extends State<_EzberFlowDialog> {
   void initState() {
     super.initState();
     _audioPlayer = AudioPlayer();
+    unawaited(_audioPlayer.setReleaseMode(ReleaseMode.stop));
   }
 
   @override
   void dispose() {
     _audioPlaybackSubscription?.cancel();
+    _audioPositionSubscription?.cancel();
+    _audioDurationSubscription?.cancel();
     _audioPlayer.dispose();
     super.dispose();
   }
@@ -6855,13 +13284,18 @@ class _EzberFlowDialogState extends State<_EzberFlowDialog> {
       _audioBusy = false;
       _audioPaused = false;
       _audioHasSequence = false;
+      _audioCurrentRound = 0;
     });
   }
 
   Future<void> _stopAudioSequence() async {
     _audioSessionId += 1;
     await _audioPlaybackSubscription?.cancel();
+    await _audioPositionSubscription?.cancel();
+    await _audioDurationSubscription?.cancel();
     _audioPlaybackSubscription = null;
+    _audioPositionSubscription = null;
+    _audioDurationSubscription = null;
     if (_audioPlaybackCompleter != null &&
         !_audioPlaybackCompleter!.isCompleted) {
       _audioPlaybackCompleter!.complete();
@@ -6903,18 +13337,63 @@ class _EzberFlowDialogState extends State<_EzberFlowDialog> {
 
     for (final ref in candidates) {
       try {
+        await _audioPlayer.stop();
+
         final completer = Completer<void>();
-        _audioPlaybackCompleter = completer;
-        _audioPlaybackSubscription = _audioPlayer.onPlayerComplete.listen((_) {
+        Duration? trackDuration;
+        var lastPosition = Duration.zero;
+
+        void completePlayback() {
           if (!completer.isCompleted) {
             completer.complete();
           }
+        }
+
+        _audioPlaybackCompleter = completer;
+        _audioPlaybackSubscription = _audioPlayer.onPlayerComplete.listen(
+          (_) => completePlayback(),
+        );
+        _audioDurationSubscription = _audioPlayer.onDurationChanged.listen((
+          duration,
+        ) {
+          trackDuration = duration;
         });
+        _audioPositionSubscription = _audioPlayer.onPositionChanged.listen((
+          position,
+        ) {
+          lastPosition = position;
+          final duration = trackDuration;
+          if (duration == null || duration.inMilliseconds <= 0) return;
+          if (position >= duration - const Duration(milliseconds: 180)) {
+            completePlayback();
+          }
+        });
+
         await _playAudioRef(ref);
-        await completer.future;
+        await completer.future.timeout(
+          const Duration(minutes: 2),
+          onTimeout: () => completePlayback(),
+        );
         await _audioPlaybackSubscription?.cancel();
+        await _audioPositionSubscription?.cancel();
+        await _audioDurationSubscription?.cancel();
         _audioPlaybackSubscription = null;
+        _audioPositionSubscription = null;
+        _audioDurationSubscription = null;
         _audioPlaybackCompleter = null;
+        final duration = trackDuration;
+        if (duration != null &&
+            duration.inMilliseconds > 0 &&
+            lastPosition < duration - const Duration(milliseconds: 180)) {
+          final remaining = duration - lastPosition;
+          var buffer = remaining + const Duration(milliseconds: 220);
+          if (buffer < const Duration(milliseconds: 180)) {
+            buffer = const Duration(milliseconds: 180);
+          } else if (buffer > const Duration(seconds: 8)) {
+            buffer = const Duration(seconds: 8);
+          }
+          await Future<void>.delayed(buffer);
+        }
         if (!mounted) return false;
         setState(() {
           _audioBusy = true;
@@ -6923,7 +13402,11 @@ class _EzberFlowDialogState extends State<_EzberFlowDialog> {
         return true;
       } catch (_) {
         await _audioPlaybackSubscription?.cancel();
+        await _audioPositionSubscription?.cancel();
+        await _audioDurationSubscription?.cancel();
         _audioPlaybackSubscription = null;
+        _audioPositionSubscription = null;
+        _audioDurationSubscription = null;
         _audioPlaybackCompleter = null;
         continue;
       }
@@ -6957,11 +13440,18 @@ class _EzberFlowDialogState extends State<_EzberFlowDialog> {
       _audioHasSequence = true;
       _audioBusy = true;
       _audioPaused = false;
+      _audioCurrentRound = 1;
     });
-    for (var i = 0; i < audioPlan.primaryUrls.length; i++) {
+    for (var round = 1; round <= _audioRepeatCount; round++) {
       if (!mounted || sessionId != _audioSessionId) return;
-      final played = await _playCurrentAudioSegment(i);
-      if (!played || !mounted || sessionId != _audioSessionId) return;
+      if (_audioCurrentRound != round) {
+        setState(() => _audioCurrentRound = round);
+      }
+      for (var i = 0; i < audioPlan.primaryUrls.length; i++) {
+        if (!mounted || sessionId != _audioSessionId) return;
+        final played = await _playCurrentAudioSegment(i);
+        if (!played || !mounted || sessionId != _audioSessionId) return;
+      }
     }
     if (!mounted || sessionId != _audioSessionId) return;
     _finishAudioSequence();
@@ -7121,30 +13611,28 @@ class _EzberFlowDialogState extends State<_EzberFlowDialog> {
             title: 'Dinle',
             playing: _audioBusy,
             paused: _audioPaused,
+            repeatCount: _audioRepeatCount,
+            roundLabel: _audioCurrentRound > 0
+                ? '$_audioCurrentRound/$_audioRepeatCount'
+                : null,
             enabled: audioPlan.available,
             onPlay: _playAudioSequence,
             onPause: _pauseAudioSequence,
             onReplay: _replayAudioSequence,
+            onSelectRepeat: (repeat) {
+              if (_audioBusy || _audioPaused) {
+                _stopAudioSequence();
+              }
+              setState(() {
+                _audioRepeatCount = repeat;
+              });
+            },
           ),
           const SizedBox(height: 18),
         ],
         const PageTitle('Arapça Metin', center: true),
         const SizedBox(height: 18),
-        SayeCard(
-          color: SayeColors.sand.withValues(alpha: .74),
-          child: Directionality(
-            textDirection: TextDirection.rtl,
-            child: Text(
-              ezber.arabic,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 31,
-                height: 1.9,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-        ),
+        _EzberArabicDisplayCard(ezber: ezber, color: category.color),
       ],
     );
   }
@@ -7314,23 +13802,39 @@ class _EzberListenCard extends StatelessWidget {
     required this.title,
     required this.playing,
     required this.paused,
+    required this.repeatCount,
     required this.enabled,
     required this.onPlay,
     required this.onPause,
     required this.onReplay,
+    required this.onSelectRepeat,
+    this.roundLabel,
   });
 
   final Color color;
   final String title;
   final bool playing;
   final bool paused;
+  final int repeatCount;
   final bool enabled;
   final Future<void> Function() onPlay;
   final Future<void> Function() onPause;
   final Future<void> Function() onReplay;
+  final ValueChanged<int> onSelectRepeat;
+  final String? roundLabel;
 
   @override
   Widget build(BuildContext context) {
+    final primaryAction = playing && !paused ? onPause : onPlay;
+    final primarySurface = _EzberPrimarySurface(
+      color: color,
+      label: playing && !paused ? 'Dinleniyor' : title,
+      playing: playing,
+      paused: paused,
+      enabled: enabled,
+      onTap: primaryAction,
+      onPause: onPause,
+    );
     return Opacity(
       opacity: enabled ? 1 : .72,
       child: SayeCard(
@@ -7339,89 +13843,210 @@ class _EzberListenCard extends StatelessWidget {
         child: LayoutBuilder(
           builder: (context, constraints) {
             final compact = constraints.maxWidth < 620;
-            final actions = Wrap(
+            final controlActions = Wrap(
               spacing: 8,
               runSpacing: 8,
               children: [
-                _EzberAudioAction(
-                  label: 'Dinle',
-                  icon: paused
-                      ? Icons.play_circle_outline_rounded
-                      : Icons.play_arrow_rounded,
-                  color: color,
-                  enabled: enabled && (!playing || paused),
-                  onTap: onPlay,
-                ),
-                _EzberAudioAction(
-                  label: 'Duraklat',
-                  icon: Icons.pause_rounded,
-                  color: color,
-                  enabled: enabled && playing,
-                  onTap: onPause,
-                ),
-                _EzberAudioAction(
-                  label: 'Tekrar Dinle',
+                _EzberAudioIconAction(
                   icon: Icons.replay_rounded,
+                  tooltip: 'Baştan Dinle',
                   color: color,
                   enabled: enabled,
                   onTap: onReplay,
                 ),
               ],
             );
+            final repeatSelector = Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(
+                  'Tekrar',
+                  style: TextStyle(
+                    color: color.withValues(alpha: .9),
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                for (final option in [3, 5, 7])
+                  _EzberRepeatPill(
+                    label: '$option kez',
+                    color: color,
+                    selected: repeatCount == option,
+                    onTap: enabled ? () => onSelectRepeat(option) : null,
+                  ),
+                if (roundLabel != null) MiniBadge(roundLabel!, color: color),
+              ],
+            );
+            final rightControls = Wrap(
+              spacing: 10,
+              runSpacing: 10,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              alignment: WrapAlignment.end,
+              children: [repeatSelector, controlActions],
+            );
 
             if (compact) {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    children: [
-                      _EzberPlaybackAvatar(
-                        color: color,
-                        playing: playing,
-                        paused: paused,
-                      ),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: Text(
-                          title,
-                          style: const TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w900,
-                          ),
-                        ),
-                      ),
-                      Icon(Icons.volume_up_rounded, color: color),
-                    ],
-                  ),
-                  const SizedBox(height: 14),
-                  actions,
+                  primarySurface,
+                  const SizedBox(height: 12),
+                  rightControls,
                 ],
               );
             }
 
             return Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                _EzberPlaybackAvatar(
-                  color: color,
-                  playing: playing,
-                  paused: paused,
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Text(
-                    title,
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
-                ),
+                Expanded(child: primarySurface),
                 const SizedBox(width: 12),
-                Flexible(child: actions),
+                Flexible(child: rightControls),
               ],
             );
           },
         ),
+      ),
+    );
+  }
+}
+
+class _EzberPrimarySurface extends StatelessWidget {
+  const _EzberPrimarySurface({
+    required this.color,
+    required this.label,
+    required this.playing,
+    required this.paused,
+    required this.enabled,
+    required this.onTap,
+    required this.onPause,
+  });
+
+  final Color color;
+  final String label;
+  final bool playing;
+  final bool paused;
+  final bool enabled;
+  final Future<void> Function() onTap;
+  final Future<void> Function() onPause;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: enabled ? () => onTap() : null,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+        decoration: BoxDecoration(
+          color: playing && !paused
+              ? color.withValues(alpha: .06)
+              : Colors.transparent,
+          borderRadius: BorderRadius.circular(24),
+        ),
+        child: Row(
+          children: [
+            _EzberPlaybackAvatar(
+              color: color,
+              playing: playing,
+              paused: paused,
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Text(
+                label,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+            ),
+            if (playing && !paused) ...[
+              _EzberAudioIconAction(
+                icon: Icons.pause_rounded,
+                tooltip: 'Duraklat',
+                color: color,
+                enabled: enabled,
+                onTap: onPause,
+              ),
+              const SizedBox(width: 8),
+            ],
+            Icon(Icons.volume_up_rounded, color: color),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _EzberArabicDisplayCard extends StatelessWidget {
+  const _EzberArabicDisplayCard({required this.ezber, required this.color});
+
+  final EzberItem ezber;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final lines = ezber.arabic
+        .split('\n')
+        .map((line) => line.trim())
+        .where((line) => line.isNotEmpty)
+        .toList();
+    final stripeColors = <Color>[
+      color.withValues(alpha: .09),
+      SayeColors.accent.withValues(alpha: .09),
+      SayeColors.secondary.withValues(alpha: .09),
+    ];
+    final textStyle = ezber.kind == EzberKind.dua
+        ? GoogleFonts.scheherazadeNew(
+            fontSize: 31,
+            height: 1.9,
+            fontWeight: FontWeight.w700,
+            color: SayeColors.text,
+          )
+        : GoogleFonts.amiriQuran(
+            fontSize: 34,
+            height: 1.85,
+            fontWeight: FontWeight.w700,
+            color: SayeColors.text,
+          );
+
+    return SayeCard(
+      color: SayeColors.sand.withValues(alpha: .74),
+      borderColor: color.withValues(alpha: .16),
+      child: Column(
+        children: [
+          for (final entry in lines.asMap().entries)
+            Padding(
+              padding: EdgeInsets.only(
+                bottom: entry.key == lines.length - 1 ? 0 : 10,
+              ),
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 14,
+                ),
+                decoration: BoxDecoration(
+                  color: stripeColors[entry.key % stripeColors.length],
+                  borderRadius: BorderRadius.circular(22),
+                  border: Border.all(
+                    color: stripeColors[entry.key % stripeColors.length]
+                        .withValues(alpha: .75),
+                  ),
+                ),
+                child: Directionality(
+                  textDirection: TextDirection.rtl,
+                  child: Text(
+                    entry.value,
+                    textAlign: TextAlign.center,
+                    style: textStyle,
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
@@ -7440,6 +14065,86 @@ class _EzberPlaybackAvatar extends StatefulWidget {
 
   @override
   State<_EzberPlaybackAvatar> createState() => _EzberPlaybackAvatarState();
+}
+
+class _EzberRepeatPill extends StatelessWidget {
+  const _EzberRepeatPill({
+    required this.label,
+    required this.color,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final Color color;
+  final bool selected;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(99),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: selected ? color.withValues(alpha: .14) : Colors.white,
+          borderRadius: BorderRadius.circular(99),
+          border: Border.all(
+            color: selected ? color : color.withValues(alpha: .18),
+          ),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            color: selected ? color : SayeColors.muted,
+            fontWeight: FontWeight.w900,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _EzberAudioIconAction extends StatelessWidget {
+  const _EzberAudioIconAction({
+    required this.icon,
+    required this.tooltip,
+    required this.color,
+    required this.enabled,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String tooltip;
+  final Color color;
+  final bool enabled;
+  final Future<void> Function() onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: tooltip,
+      child: InkWell(
+        onTap: enabled ? () => onTap() : null,
+        borderRadius: BorderRadius.circular(16),
+        child: Opacity(
+          opacity: enabled ? 1 : .45,
+          child: Container(
+            width: 42,
+            height: 42,
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: .08),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: color.withValues(alpha: .16)),
+            ),
+            child: Icon(icon, color: color, size: 20),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _EzberPlaybackAvatarState extends State<_EzberPlaybackAvatar>
@@ -7515,52 +14220,6 @@ class _EzberPlaybackAvatarState extends State<_EzberPlaybackAvatar>
           ),
         );
       },
-    );
-  }
-}
-
-class _EzberAudioAction extends StatelessWidget {
-  const _EzberAudioAction({
-    required this.label,
-    required this.icon,
-    required this.color,
-    required this.enabled,
-    required this.onTap,
-  });
-
-  final String label;
-  final IconData icon;
-  final Color color;
-  final bool enabled;
-  final Future<void> Function() onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: enabled ? () => onTap() : null,
-      borderRadius: BorderRadius.circular(99),
-      child: Opacity(
-        opacity: enabled ? 1 : .45,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-          decoration: BoxDecoration(
-            color: color.withValues(alpha: .08),
-            borderRadius: BorderRadius.circular(99),
-            border: Border.all(color: color.withValues(alpha: .18)),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 16, color: color),
-              const SizedBox(width: 6),
-              Text(
-                label,
-                style: TextStyle(color: color, fontWeight: FontWeight.w800),
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }
@@ -10680,9 +17339,7 @@ class _UswaHafizShellState extends State<UswaHafizShell> {
         } else if (buffer > const Duration(seconds: 8)) {
           buffer = const Duration(seconds: 8);
         }
-        await Future<void>.delayed(
-          buffer,
-        );
+        await Future<void>.delayed(buffer);
       }
     } finally {
       await completeSubscription.cancel();
@@ -13940,10 +20597,31 @@ List<BoxShadow> softShadow([Color color = const Color(0x1A594A3A)]) {
   return [BoxShadow(color: color, blurRadius: 22, offset: const Offset(0, 10))];
 }
 
+bool isQuranGardenScreen(ChildScreen screen) {
+  return switch (screen) {
+    ChildScreen.quranGarden ||
+    ChildScreen.letters ||
+    ChildScreen.quranSounds ||
+    ChildScreen.quranLetterForms ||
+    ChildScreen.quranJoining ||
+    ChildScreen.quranWords ||
+    ChildScreen.quranReading ||
+    ChildScreen.quranSurahs => true,
+    _ => false,
+  };
+}
+
 String childScreenLabel(ChildScreen screen) {
   return switch (screen) {
     ChildScreen.home => 'Ana Sayfa',
-    ChildScreen.letters => 'Harfler',
+    ChildScreen.quranGarden => 'Kur’an Bahçesi',
+    ChildScreen.letters => 'Harf Bahçesi',
+    ChildScreen.quranSounds => 'Ses Bahçesi',
+    ChildScreen.quranLetterForms => 'Harf Halleri Bahçesi',
+    ChildScreen.quranJoining => 'Birleştirme Bahçesi',
+    ChildScreen.quranWords => 'Kelime Bahçesi',
+    ChildScreen.quranReading => 'Okuma Bahçesi',
+    ChildScreen.quranSurahs => 'Sure Bahçesi',
     ChildScreen.virtues => 'Değerler',
     ChildScreen.duas => 'Dualarım',
     ChildScreen.badges => 'Rozetler',
